@@ -71,3 +71,34 @@ h2{font-family:var(--fh);font-weight:500;font-size:clamp(32px,4.2vw,56px);line-h
   .about{padding-left:40px;padding-right:40px}.about .w{max-width:1160px;grid-template-columns:auto 1fr;gap:clamp(48px,8vw,128px);align-items:center}
   .v-g{grid-template-columns:1fr 1fr 1.3fr;gap:14px}.v-a,.v-b{padding:32px 30px}.v-b{padding-top:18px;padding-bottom:18px}
 }
+
+/* ---- v4 ---- */
+:root{--rt:999px}
+.intro.cine{min-height:min(calc(100svh - 74px),820px)}
+body:not(.is-draft) .intro.cine{min-height:min(calc(100svh - 16px),880px)}
+.intro .cine-w{padding-bottom:40px}
+.trade{display:inline-flex;flex-wrap:wrap;gap:0 4px;font-size:13px;font-weight:500;letter-spacing:.01em;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);margin-bottom:16px;opacity:1}
+.trade i{font-style:normal;opacity:.6}
+.wall{height:min(58vh,460px);grid-auto-columns:80%;gap:10px;padding:0 12px 26px;scroll-padding:0 12px;margin-top:12px}
+.wall .ph{border-radius:26px;box-shadow:var(--sh2)}
+.wall+.dots{margin-top:-6px}
+.grid{counter-reset:g}
+.grid li{counter-increment:g;background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:24px 24px 26px;box-shadow:var(--sh1)}
+.grid li::before{display:none}
+.grid li::after{content:counter(g,decimal-leading-zero);position:absolute;right:20px;top:20px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--accent) 10%,var(--paper));color:var(--at);font-size:12.5px;font-weight:600;letter-spacing:.02em;transition:background .4s,color .4s}
+@media (hover:hover){.grid li:hover::after{background:var(--accent);color:var(--on)}}
+.grid h3{margin:0 46px 8px 0}
+.mg{background:var(--card);border:1px solid var(--hair)}
+.gtk,.v-a,.v-b{background:var(--card);border:1px solid var(--hair)}
+.v-a,.v-b{box-shadow:var(--sh2)}
+.v-b{padding-top:24px;padding-bottom:16px}
+.map{box-shadow:var(--sh2);min-height:320px}
+.about .w{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 100% 0%,var(--glow),transparent 60%),var(--paper);border:1px solid var(--hair)}
+.about .score .big{color:var(--at)}
+.v-a .act-q{background:var(--tint);box-shadow:none;border-color:transparent}
+@media (min-width:860px){
+  .wall{height:min(64vh,620px);padding:0 12px;margin-top:12px}
+  .intro .acts{max-width:440px}.intro .acts .act-p{flex:1 1 100%}.intro .acts .act-q{flex:1 1 0;white-space:nowrap;padding:0 14px}
+  .wall .ph{border-radius:30px}
+  .v-b{padding-top:30px;padding-bottom:20px}
+}

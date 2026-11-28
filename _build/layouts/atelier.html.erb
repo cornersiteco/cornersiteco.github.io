@@ -63,17 +63,11 @@
 <section id="visit" class="sec visit"><div class="w">
   <h2>Visit</h2>
   <div class="v3">
-    <%= contact_dl %>
+    <div class="v-a"><%= contact_dl %><div class="acts"><%= action_btns(max: 2) %></div></div>
 <% if hours_table? -%>
-    <div class="vh-col"><%= hours_html %></div>
+    <div class="vh-col"><%= hours_card %></div>
 <% end -%>
     <%= map_html %>
   </div>
 </div></section>
-<% if contact? -%>
-<section class="close"><div class="w">
-  <p><%= tx s['cta_label'] %></p>
-  <a class="<%= email_mode? ? 'em' : '' %>" href="<%= e primary_href %>"><%= e(email_mode? ? s['email'].to_s.downcase : s['phone']) %></a>
-</div></section>
-<% end -%>
 </main>

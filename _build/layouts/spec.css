@@ -11,7 +11,6 @@ h2{font-family:var(--fh);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-h
 .V1 .name{text-transform:uppercase;letter-spacing:-.02em;font-size:min(17vw,132px,calc(88vw / (var(--n) * .54)))}
 .lede{font-size:clamp(19px,1.8vw,23px);line-height:1.35;max-width:30ch;margin-bottom:18px;text-wrap:balance}
 .sheet .acts{margin-top:20px}
-.cine .act-q,.badge,.cine .now{border-radius:8px}
 .mbar .mp{background:var(--accent);color:var(--on)}
 .acts .act svg{flex:none}
 .act-p{background:var(--accent);border-color:var(--accent);color:var(--on)}
@@ -88,4 +87,46 @@ h2{font-family:var(--fh);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-h
   .figs.k2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}.figs.k1{max-width:420px}
   .figs .yours{aspect-ratio:4/3;min-height:0}
   .v-g{grid-template-columns:1fr 1fr 1.3fr;gap:14px}.v-a,.v-b{padding:30px 28px}.v-b{padding-top:16px;padding-bottom:16px}
+}
+
+/* ---- v4 ---- */
+:root{--r:14px;--rb:14px;--rt:18px;--rchip:10px}
+.sheet{--capb:46px}
+/* a faint drawing grid over the photo: the technical voice, quietly */
+.sheet.cine::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px;background-position:center;-webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 34%,#000 66%,transparent 96%);mask-image:linear-gradient(180deg,transparent 4%,#000 34%,#000 66%,transparent 96%)}
+.sheet .cine-w{padding-bottom:clamp(64px,8vw,112px)}
+.cine .lab{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px;padding:6px 11px 6px 10px;border-radius:8px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);color:#fff}
+.cine .lab::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--al);margin-right:4px}
+.cine .lab i{font-style:normal;opacity:.5}
+.name{text-shadow:0 2px 40px color-mix(in srgb,var(--deep) 60%,transparent)}
+.tb-n{font-weight:600;font-size:20px}
+.tb-l a{font-family:var(--fm);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.act{font-weight:600}
+.act-q{background:var(--paper);border-color:var(--hair);box-shadow:var(--sh1)}
+.mbar{border-radius:18px}.mbar a{border-radius:12px}
+.specs{border-top:0;border-radius:20px;background:var(--card);border:1px solid var(--hair);box-shadow:inset 0 3px 0 var(--accent),var(--sh3);overflow:hidden}
+.tbl li{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:22px 20px 24px 72px}
+.tbl li::before{left:18px;top:22px;display:grid;place-items:center;width:38px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:12px}
+.menu-cta a{min-height:54px;padding:0 20px 0 22px;border-radius:14px;background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:var(--sh2)}
+.menu-cta i{color:inherit}
+.menu-cta a:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.mg{background:var(--card);border:1px solid var(--hair);border-radius:18px;box-shadow:var(--sh2)}
+.mtabs,.mtabs i,.mtabs button{border-radius:12px}.mtabs button{font-family:var(--fm);font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.areas li{border-radius:8px}
+.about .ab-g{padding:clamp(26px,4vw,52px);border-radius:24px;border:1px solid var(--hair);background:radial-gradient(70% 90% at 100% 0%,var(--glow),transparent 62%),var(--paper);box-shadow:var(--sh2)}
+.tick img{border-radius:14px}
+.tick::before{left:-7px;top:-7px;border-top-left-radius:4px}.tick::after{right:-7px;bottom:-7px;border-bottom-right-radius:4px}
+.tick::before,.tick::after{border-color:var(--accent)}
+.figs .yours{border-radius:14px}
+.v-a,.v-b{background:var(--card);border:1px solid var(--hair);border-radius:20px;box-shadow:var(--sh2)}
+.v-b{padding-top:24px;padding-bottom:14px}
+.hc-t{font-family:var(--fm);font-weight:500;letter-spacing:.08em}
+.dl-a,.dl-b{font-family:var(--fm);font-size:11.5px}
+.map{border-radius:20px;box-shadow:var(--sh2);min-height:320px}
+.sig-k{font-family:var(--fm)}
+@media (min-width:860px){
+  .sheet{--capb:78px}
+  .tbl li{padding:26px 24px 28px 82px}.tbl li::before{left:24px;top:26px}
+  .v-b{padding-top:30px;padding-bottom:18px}
+  .figs.k2{max-width:none}.figs.k2 .tick img{aspect-ratio:16/9}
 }

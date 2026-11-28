@@ -15,6 +15,11 @@
     </div>
   </div>
 </section>
+<% tk = (services.map { |t, *_| t.to_s } + [trade, area]).reject { |x| blank?(x) } -%>
+<% unless tk.empty? -%>
+<% tk *= 2 while tk.size < 8 -%>
+<div class="tick" aria-hidden="true"><div class="tick-t"><% 2.times do %><span><% tk.each do |x| %><b><%= tx x %></b><i></i><% end %></span><% end %></div></div>
+<% end -%>
 <% k = [[np - 1, 0].max, 2].min -%>
 <% if k > 0 -%>
 
@@ -39,8 +44,8 @@
 </div></section>
 
 <section id="about" class="sec about"><div class="w">
-  <h2><%= tx about_h %></h2>
   <div class="ab">
+    <h2><%= tx about_h %></h2>
     <%= score_html %>
     <p><%= tx s['about'] %></p>
     <%= about_link %>
@@ -51,15 +56,15 @@
 <% end -%>
 </div></section>
 
-<section id="visit" class="visit"><div class="w">
+<section id="visit" class="sec visit"><div class="w">
   <h2>Visit</h2>
 <% if addr? && street =~ /\d/ -%>
   <a class="where" href="<%= maps %>" target="_blank" rel="noopener"><%= tx street %><% unless blank?(city) %><span><%= tx city %></span><% end %></a>
 <% end -%>
   <div class="v-g">
-    <div><%= contact_dl %><div class="acts"><%= action_btns(max: 2) %></div></div>
+    <div class="v-a"><%= contact_dl %><div class="acts"><%= action_btns(max: 2) %></div></div>
 <% if hours_table? -%>
-    <div><%= hours_html %></div>
+    <div class="v-b"><%= hours_card %></div>
 <% end -%>
     <%= map_html %>
   </div>
