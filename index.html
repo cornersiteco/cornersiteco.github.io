@@ -560,18 +560,23 @@
     .js .rv{opacity:1;transform:none;transition:none}
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
-/* intro: serif monogram, filling hairline, streaks flying outward (kept as is) */
-#intro{position:fixed;inset:0;z-index:9999;background:#fafaf7;display:grid;place-items:center;animation:introOut .55s cubic-bezier(.4,0,.2,1) 1.45s forwards}
+/* intro v2 (2026-11-28, owner: "even cooler"): night sky -> warp streaks -> the C. ignites -> dawn -> zoom through into the open-sky hero. NEVER remove (owner rule). */
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#071a3a;overflow:hidden;animation:introOut .6s ease 4.5s forwards}
 .no-intro #intro{display:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
-.intro-mark{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;animation:markIn .8s cubic-bezier(.2,.7,.2,1) both}
-.intro-mark .im{font-family:var(--serif);font-size:clamp(68px,9vw,104px);line-height:.9;color:#1d1d1f;letter-spacing:-.01em}
-.intro-mark .im i{font-style:normal;color:#c8852a}
-.intro-mark .il{width:clamp(72px,9vw,104px);height:1px;background:rgba(0,0,0,.12);overflow:hidden}
-.intro-mark .il b{display:block;height:100%;background:#1d1d1f;transform:scaleX(0);transform-origin:left;animation:ilFill 1.2s cubic-bezier(.65,0,.35,1) .1s forwards}
+.intro-mark{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0}
+.intro-mark .im{font-family:var(--serif);font-size:clamp(88px,15vw,140px);line-height:.9;color:#fff;letter-spacing:-.01em;text-shadow:0 0 30px rgba(140,200,255,.6),0 0 90px rgba(80,150,255,.4)}
+.intro-mark .im i{font-style:normal;color:#F2A93B;display:inline-block;transform:scale(0);text-shadow:0 0 18px rgba(255,190,90,.95),0 0 52px rgba(255,170,60,.7)}
+.intro-mark .il{width:clamp(96px,15vw,140px);height:2px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.intro-mark .il b{display:block;height:100%;background:linear-gradient(90deg,#9fd0ff,#fff,#F2A93B);transform:scaleX(0);transform-origin:left}
 @keyframes ilFill{to{transform:scaleX(1)}}
-@keyframes markIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes markIn{from{opacity:0;transform:translateY(12px) scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes dotPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes imGlow{0%,64%{color:#fff}78%,100%{color:#0b1b2e;text-shadow:0 0 24px rgba(255,255,255,.7)}}
+@keyframes introOut{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.14);visibility:hidden}}
+@keyframes introOutRM{to{opacity:0;visibility:hidden}}
+@keyframes fadeRM{from{opacity:0}to{opacity:1}}
+
 
   /* =====================  v7  ===================== */
   /* hero stage: desktop window + phone, in depth */
@@ -815,19 +820,33 @@
 <body>
 <div id="intro" aria-hidden="true"><canvas id="intro-c"></canvas><div class="intro-mark"><span class="im">C<i>.</i></span><span class="il"><b></b></span></div></div>
 <script>(function(){var d=document.documentElement,el=document.getElementById('intro');if(!el)return;if(d.classList.contains('no-intro')){el.remove();return}
-var c=document.getElementById('intro-c'),g=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W,H;
-function rs(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr}rs();addEventListener('resize',rs);
-var N=Math.round(Math.min(150,Math.max(60,innerWidth/8))),P=[],M=function(){return Math.hypot(W,H)/2};
-for(var i=0;i<N;i++){P.push({a:Math.random()*Math.PI*2,r:(0.06+Math.random()*0.94)*M(),v:(0.35+Math.random()*1.1)*dpr,l:(3+Math.random()*9)*dpr,o:.12+Math.random()*.32})}
-var t0=performance.now();
-function f(t){var e=(t-t0)/1000;if(e>2.1){el.remove();return}
-if(e>1.45)d.classList.remove('intro-on');
-g.clearRect(0,0,W,H);var cx=W/2,cy=H/2,k=1+e*2.2;g.lineCap='round';g.lineWidth=dpr;
-if(!d.classList.contains('intro-rm'))for(var i=0;i<N;i++){var p=P[i];p.r+=p.v*k;if(p.r>M()*1.15){p.r=(0.04+Math.random()*0.12)*M()}
-var cs=Math.cos(p.a),sn=Math.sin(p.a),x=cx+cs*p.r,y=cy+sn*p.r,l=p.l*(0.6+p.r/M());
-g.strokeStyle='rgba(29,29,31,'+p.o+')';g.beginPath();g.moveTo(x,y);g.lineTo(x-cs*l,y-sn*l);g.stroke()}
-requestAnimationFrame(f)}requestAnimationFrame(f);
-setTimeout(function(){d.classList.remove('intro-on')},1600);})();</script>
+var rm=d.classList.contains('intro-rm'),c=document.getElementById('intro-c'),g=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W,H,i;
+function rs(){W=c.width=Math.round(innerWidth*dpr);H=c.height=Math.round(innerHeight*dpr)}rs();addEventListener('resize',rs);
+function M(){return Math.hypot(W,H)/2}
+var A=innerWidth*innerHeight,N=Math.round(Math.min(340,Math.max(180,A/4200))),P=[],S=[];
+for(i=0;i<N;i++)P.push({a:Math.random()*6.2832,r:(0.02+Math.random()*0.7)*M(),v:(0.6+Math.random()*1.7)*dpr,w:(.7+Math.random()*1.3)*dpr,o:.4+Math.random()*.6,h:Math.random()<.2});
+for(i=0;i<110;i++)S.push({x:Math.random(),y:Math.random(),r:(.4+Math.random()*1.2)*dpr,p:Math.random()*6.28});
+function mix(a,b,t){return 'rgb('+((a[0]+(b[0]-a[0])*t)|0)+','+((a[1]+(b[1]-a[1])*t)|0)+','+((a[2]+(b[2]-a[2])*t)|0)+')'}
+var N0=[[3,12,34],[9,32,80],[24,70,148]],D0=[[167,205,244],[214,232,251],[251,252,254]],t0=performance.now();
+var mk=el.querySelector('.intro-mark'),im=el.querySelector('.im'),dot=el.querySelector('.im i'),ln=el.querySelector('.il b');
+function cl(x){return x<0?0:x>1?1:x}function sm(x){x=cl(x);return x*x*(3-2*x)}
+function ui(e){var a=sm((e-.12)/.75);mk.style.opacity=a;if(!rm){mk.style.transform='translateY('+((1-a)*12).toFixed(1)+'px) scale('+(.92+.08*a).toFixed(3)+')';mk.style.filter='blur('+((1-a)*8).toFixed(1)+'px)'}
+ var c=sm((e-1.38)/.34),r=Math.round(255+(11-255)*c),gg=Math.round(255+(27-255)*c),b=Math.round(255+(46-255)*c);im.style.color='rgb('+r+','+gg+','+b+')';
+ var p=cl((e-.7)/.45),os=p<1?(1.25*Math.sin(p*Math.PI*.85)/Math.sin(Math.PI*.85*.95)):1;dot.style.transform='scale('+(rm?(p>0?1:0):Math.min(1.3,os)).toFixed(3)+')';
+ ln.style.transform='scaleX('+sm((e-.35)/1.3).toFixed(3)+')';
+ var x=sm((e-2.05)/.65);el.style.opacity=(1-x).toFixed(3);if(!rm)el.style.transform='scale('+(1+.14*x).toFixed(3)+')'}
+function f(t){var e=(t-t0)/1000;if(e>2.75){el.remove();return}if(e>2.05)d.classList.remove('intro-on');ui(e);
+ var k=Math.max(0,Math.min(1,(e-1.05)/0.85));k=k*k*(3-2*k);
+ var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(N0[0],D0[0],k));gr.addColorStop(.55,mix(N0[1],D0[1],k));gr.addColorStop(1,mix(N0[2],D0[2],k));g.fillStyle=gr;g.fillRect(0,0,W,H);
+ var cx=W/2,cy=H/2,sg=g.createRadialGradient(cx,cy,0,cx,cy,M()*(.35+.6*k));sg.addColorStop(0,'rgba(255,212,150,'+(.18+.45*k)+')');sg.addColorStop(1,'rgba(255,212,150,0)');g.fillStyle=sg;g.fillRect(0,0,W,H);
+ for(i=0;i<S.length;i++){var s=S[i],al=(1-k)*(.4+.4*Math.sin(e*3.2+s.p));if(al<=0)continue;g.fillStyle='rgba(255,255,255,'+al.toFixed(3)+')';g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,6.2832);g.fill()}
+ if(!rm){var sp=1+Math.pow(Math.min(e,1.6),2)*3.4,fade=1-Math.max(0,Math.min(1,(e-1.35)/0.6));g.lineCap='round';
+  for(i=0;i<N;i++){var p=P[i];p.r+=p.v*sp;if(p.r>M()*1.2)p.r=(0.02+Math.random()*0.1)*M();
+   var cs=Math.cos(p.a),sn=Math.sin(p.a),x=cx+cs*p.r,y=cy+sn*p.r,l=(5+p.r/M()*110)*dpr*Math.min(1,sp/2);
+   g.strokeStyle=p.h?'rgba(255,196,110,'+(p.o*fade).toFixed(3)+')':'rgba(205,230,255,'+(p.o*fade).toFixed(3)+')';g.lineWidth=p.w;g.beginPath();g.moveTo(x,y);g.lineTo(x-cs*l,y-sn*l);g.stroke()}
+  if(e>.72&&e<1.5){var q=(e-.72)/.78;g.strokeStyle='rgba(255,200,120,'+(.7*(1-q)).toFixed(3)+')';g.lineWidth=2.4*dpr;g.beginPath();g.arc(cx,cy,(18+q*M()*.9)*1,0,6.2832);g.stroke();g.strokeStyle='rgba(160,210,255,'+(.4*(1-q)).toFixed(3)+')';g.lineWidth=1.2*dpr;g.beginPath();g.arc(cx,cy,(10+q*M()*.6),0,6.2832);g.stroke()}}
+ requestAnimationFrame(f)}requestAnimationFrame(f);
+setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
 <header class="nav"><div class="w">
   <a class="logo" href="#top"><svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24V4h20" fill="none" stroke="#0b1b2e" stroke-width="4"/><rect x="12" y="12" width="12" height="12" rx="1.5" fill="#F2A93B"/></svg>Corner Site Co.</a>
   <nav aria-label="Main"><a class="nl" href="#how">How it works</a><a class="nl" href="#samples">Samples</a><a class="nl" href="#compare">Compare</a><a class="nl" href="/website-cost/">What it costs</a><a class="nl" href="#pricing">Pricing</a><a class="nl" href="#faq">FAQ</a><a class="ntel" href="tel:+16139002378">(613) 900-2378</a><a class="btn primary" href="#contact">Get a free draft</a></nav>
@@ -1681,7 +1700,7 @@ if(!r)return;document.querySelectorAll('form[action*="formsubmit"]').forEach(fun
   size();addEventListener('resize',function(){size();if(rm)draw()});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick()}).observe(cv)}else{vis=true;kick()}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
-  setTimeout(function(){cv.classList.add('on')},document.documentElement.classList.contains('intro-on')?1500:150);
+  setTimeout(function(){cv.classList.add('on')},document.documentElement.classList.contains('intro-on')?2300:150);
 })();
 </script>
 <script data-goatcounter="https://cornersiteco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
