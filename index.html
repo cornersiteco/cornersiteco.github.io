@@ -466,7 +466,7 @@
 .contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbfcfe 0%,rgba(251,252,254,0) 16%,rgba(251,252,254,0) 84%,#fbfcfe 100%);pointer-events:none}
 .contact-bg>.w{position:relative;z-index:1}
 /* the hero phone is a real 3D object: hold and drag to tilt it (titanium edges, travelling sheen); it always springs back to face you */
-.dev-3d{position:relative;transform-style:preserve-3d;transform:perspective(1500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:50% 50% -3.6cqw;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dev-3d{position:relative;transform-style:preserve-3d;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:50% 50% -3.6cqw;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dev-3d.grab{cursor:grabbing}
 .dev-3d img{-webkit-user-drag:none;user-select:none}
 .dev .dev-3d .dev-b{transform:translateZ(.01px);box-shadow:0 0 0 .5px rgba(0,0,0,.75),inset 0 0 0 .5px rgba(255,255,255,.38),inset 0 0 0 .55cqw rgba(255,255,255,.07),inset 0 0 1.4cqw rgba(0,0,0,.35)}
@@ -1525,8 +1525,8 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
 (function(){
   var p=$('#dev3d'),dv=$('#dev'),hint=$('#spin-hint');if(!p||!dv)return;
   if(hint&&w.matchMedia&&matchMedia('(pointer:coarse)').matches)hint.lastChild.textContent='Swipe the phone sideways to tilt it';
-  var ry=0,rx=0,vy=0,vx=0,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,lt=0,raf=0,used=false,MY=32,MX=18,ty=0,tx=0;
-  function band(v,m){var a=Math.abs(v);return a<=m?v:Math.sign(v)*(m+(a-m)*.22)}
+  var ry=0,rx=0,vy=0,vx=0,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,lt=0,raf=0,used=false,MY=42,MX=24,ty=0,tx=0;
+  function band(v,m){var a=Math.abs(v);return a<=m?v:Math.sign(v)*(m+(a-m)*.3)}
   function put(){var r=ry*Math.PI/180;p.style.setProperty('--ry',ry.toFixed(2)+'deg');p.style.setProperty('--rx',rx.toFixed(2)+'deg');
     p.style.setProperty('--gx',(Math.sin(r)*-90).toFixed(1)+'%');dv.style.setProperty('--fs',(.62+.38*Math.cos(r)).toFixed(3))}
   function loop(){raf=0;if(drag)return;
@@ -1538,17 +1538,17 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
   p.addEventListener('pointerdown',function(e){if(e.button>0)return;drag=true;cap=false;moved=0;touch=e.pointerType!=='mouse';lx=e.clientX;ly=e.clientY;lt=performance.now();ty=ry;tx=rx;vy=vx=0;if(raf){cancelAnimationFrame(raf);raf=0}});
   p.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly,now=performance.now(),k=16/Math.max(8,now-lt);
     moved+=Math.abs(dx)+Math.abs(dy);
-    if(moved>6&&!cap){cap=true;p.classList.add('grab');gone();try{p.setPointerCapture(e.pointerId)}catch(_){}}
-    if(cap){ty+=dx*.32;ry=band(ty,MY);vy=Math.max(-6,Math.min(6,dx*.32*k*.5));if(!touch){tx-=dy*.28;rx=band(tx,MX);vx=Math.max(-5,Math.min(5,-dy*.28*k*.5))}put()}
+    if(moved>(touch?3:6)&&!cap){cap=true;p.classList.add('grab');gone();try{p.setPointerCapture(e.pointerId)}catch(_){}}
+    if(cap){var G=touch?.75:.45;ty+=dx*G;ry=band(ty,MY);vy=Math.max(-8,Math.min(8,dx*G*k*.5));if(!touch){tx-=dy*.38;rx=band(tx,MX);vx=Math.max(-6,Math.min(6,-dy*.38*k*.5))}put()}
     lx=e.clientX;ly=e.clientY;lt=now});
   function up(){if(!drag)return;drag=false;cap=false;p.classList.remove('grab');go()}
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){p.addEventListener(n,up)});
-  p.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation()}moved=0},true);
+  p.addEventListener('click',function(e){if(moved>(touch?3:6)){e.preventDefault();e.stopPropagation()}moved=0},true);
   p.addEventListener('dragstart',function(e){e.preventDefault()});
   /* one gentle tilt when it first comes into view, so people see it is a real object (never with Reduce Motion) */
   if(!rm&&IO){var seen=false,io=new IntersectionObserver(function(es){if(seen||!es[0].isIntersecting)return;seen=true;io.disconnect();
     var it=$('#intro'),wait=it&&getComputedStyle(it).visibility!=='hidden'&&getComputedStyle(it).display!=='none'?5400:1300;
-    setTimeout(function(){if(!used&&!drag){vy=-4.2;vx=1.2;go()}},wait)},{threshold:.6});io.observe(p)}
+    setTimeout(function(){if(!used&&!drag){vy=-6;vx=1.6;go()}},wait)},{threshold:.6});io.observe(p)}
 })();
 
   /* ---- mission: words light up as the line scrolls into view ---- */
