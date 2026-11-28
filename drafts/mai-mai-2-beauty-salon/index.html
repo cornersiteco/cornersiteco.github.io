@@ -129,7 +129,7 @@
 </section>
 <footer class="foot"><div class="foot-w"><span>Mai Mai 2 Beauty Salon · 822 Somerset St W, Ottawa, ON K1R 6R5</span><span>Draft by <a href="https://cornersiteco.ca/">Corner Site Co.</a></span></div></footer>
 
-<div class="mbar"><a class="mp" href="tel:+16132339100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a><a class="mq" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mai%20Mai%202%20Beauty%20Salon%20822%20Somerset%20St%20W%2C%20Ottawa%2C%20ON%20K1R%206R5" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a></div>
+<div class="mbar is-away"><a class="mp" href="tel:+16132339100"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a><a class="mq" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mai%20Mai%202%20Beauty%20Salon%20822%20Somerset%20St%20W%2C%20Ottawa%2C%20ON%20K1R%206R5" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Directions</a></div>
 
 <script>
 (function(){var b=document.body,D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -146,7 +146,8 @@ document.querySelectorAll('.copy').forEach(function(c){c.addEventListener('click
 if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});})});
 /* the phone bar steps aside while the page's own buttons are on screen, so the same action is never shown twice */
 var mb=document.querySelector('.mbar'),ha=document.querySelector('main .acts');
-if(mb&&ha&&'IntersectionObserver' in window){new IntersectionObserver(function(en){mb.classList.toggle('is-away',en[0].isIntersecting)},{threshold:.6}).observe(ha)}
+/* it waits until those buttons have fully scrolled away, so it never sits on top of a half-visible button row */
+if(mb){if(ha&&'IntersectionObserver' in window){new IntersectionObserver(function(en){var x=en[0];mb.classList.toggle('is-away',x.isIntersecting||x.boundingClientRect.top>0)},{threshold:0}).observe(ha)}else mb.classList.remove('is-away')}
 /* brand fonts: measure the name in the real font and make it fit (poster lines fill the width; other names only ever shrink) */
 if(b.classList.contains('bfit')&&document.fonts){var cv=document.createElement('canvas').getContext('2d');
 function em(el,x){var cs=getComputedStyle(el),tt=cs.textTransform,fs=parseFloat(cs.fontSize)||1;x=tt=='uppercase'?x.toUpperCase():tt=='lowercase'?x.toLowerCase():x;cv.font=cs.fontStyle+' '+cs.fontWeight+' 100px '+cs.fontFamily;return cv.measureText(x).width/100+(parseFloat(cs.letterSpacing)||0)/fs*x.length}
