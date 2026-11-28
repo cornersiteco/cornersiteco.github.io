@@ -614,9 +614,35 @@ class Ctx
     keep = @a['fonts'].each_with_index.reject { |_, i| i < 2 && @bfonts[i] }.map(&:first)
     (keep.empty? ? [] : [g.(keep)]) + @bfonts.compact.map { |_, spec| spec }.uniq.map { |spec| g.([spec]) }
   end
+  # v3 (presentation only): --deep = the palette's dark colour pushed toward black (photo scrims, shadows);
+  # --al = the accent as TEXT on a dark photo scrim, nudged toward white until it reads at AA.
+  def deep
+    @deep ||= begin
+      b = hex_rgb(pal['bg']) || WHITE; i = hex_rgb(pal['ink']) || NEAR_BLACK
+      mix(lum(i) < lum(b) ? i : b, [0, 0, 0], 0.55)
+    end
+  end
+  def accent_light; until_aa(hex_rgb(pal['accent']) || WHITE, WHITE, [mix(deep, WHITE, 0.22)]) end
   def css_vars
     p = pal
-    "--bg:#{p['bg']};--paper:#{p['paper']};--ink:#{p['ink']};--muted:#{p['muted']};--accent:#{p['accent']};--at:#{p['at']};--on:#{p['on']};--line:#{p['line']};--n:#{name_n}"
+    "--bg:#{p['bg']};--paper:#{p['paper']};--ink:#{p['ink']};--muted:#{p['muted']};--accent:#{p['accent']};--at:#{p['at']};--on:#{p['on']};--line:#{p['line']};--deep:#{rgb_hex(deep)};--al:#{rgb_hex(accent_light)};--n:#{name_n}"
+  end
+  # v3 hero parts. Only ever built from fields the entry already has (rating + reviews, or its proof line).
+  def hero_ph(w = 1800) ph(0, w, cls: 'cine-ph', sizes: '100vw', lazy: false) end
+  def cine_cls; ph?(0) ? 'cine' : 'cine nop' end
+  def badge
+    if rating?
+      %(<a class="badge" href="#{maps}" target="_blank" rel="noopener"><span class="bs" aria-hidden="true">★</span><b>#{e s['rating']}</b><span class="bt">#{e s['reviews']} Google reviews</span></a>)
+    elsif proof
+      %(<span class="badge badge-t">#{tx proof}</span>)
+    else
+      ''
+    end
+  end
+  # the proof moment: the Google rating, large, with its stars and review count (nothing when there is no rating)
+  def score_html
+    return '' unless rating?
+    %(<a class="score" href="#{maps}" target="_blank" rel="noopener"><span class="big">#{e s['rating']}</span><span class="sc-t"><span class="stars" aria-hidden="true">#{stars(s['rating'])}</span><span>#{e s['reviews']} Google reviews</span></span></a>)
   end
   def get_binding; binding end
 end
