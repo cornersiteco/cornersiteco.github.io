@@ -1525,38 +1525,43 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
 (function(){
   var p=$('#dev3d'),dv=$('#dev'),hint=$('#spin-hint');if(!p||!dv)return;
   if(hint&&w.matchMedia&&matchMedia('(pointer:coarse)').matches)hint.lastChild.textContent='Swipe the phone sideways to tilt it';
-  /* Physics: the finger sets a target angle (soft limit via tanh, like a real object resisting); the phone follows it on a
-     time-based spring, so it moves the same on 60 Hz and 120 Hz screens. Let go and it settles back with one soft bounce. */
-  var ry=0,rx=0,vy=0,vx=0,sc=1,ty=0,tx=0,oy=0,ox=0,held=false,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,raf=0,last=0,used=false,MY=40,MX=22;
+  /* Feel (benchmark: iOS direct manipulation): while the finger is down the phone follows it 1:1, set straight from the
+     touch event (never waiting on an animation frame), with a soft tanh limit like a real object resisting. On release the
+     finger's flick speed hands over to a spring (response ~0.5 s, light bounce), timed in real seconds so it feels the same
+     on 60 and 120 Hz screens. The frame loop restarts itself if a frame is ever dropped. */
+  var ry=0,rx=0,vy=0,vx=0,sc=1,vs=0,oy=0,ox=0,held=false,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,raf=0,tick=0,last=0,used=false,hist=[],MY=38,MX=22,K=158,Z=.72;
+  function tanh(x){var e=Math.exp(2*x);return (e-1)/(e+1)}
+  function atanh(x){x=Math.max(-.96,Math.min(.96,x));return .5*Math.log((1+x)/(1-x))}
   function put(){var r=ry*Math.PI/180;p.style.setProperty('--ry',ry.toFixed(2)+'deg');p.style.setProperty('--rx',rx.toFixed(2)+'deg');p.style.setProperty('--sc',sc.toFixed(4));
     p.style.setProperty('--gx',(Math.sin(r)*-90).toFixed(1)+'%');dv.style.setProperty('--fs',(.62+.38*Math.cos(r)).toFixed(3))}
-  function step(x,v,t,k,z,dt){var c=2*Math.sqrt(k)*z,a=k*(t-x)-c*v;v+=a*dt;return[x+v*dt,v]}
-  function loop(now){raf=0;var dt=Math.min(.034,Math.max(.001,(now-(last||now))/1000))||.016;last=now;
-    var k=held?260:120,z=held?.86:.5,r;
-    r=step(ry,vy,held?ty:0,k,z,dt);ry=r[0];vy=r[1];r=step(rx,vx,held?tx:0,k,z,dt);rx=r[0];vx=r[1];
-    sc+=((held?1.03:1)-sc)*Math.min(1,dt*10);
+  function spring(x,v,t,k,z,dt){var c=2*Math.sqrt(k)*z,a=k*(t-x)-c*v;v+=a*dt;return[x+v*dt,v]}
+  function loop(){raf=0;var now=performance.now(),dt=Math.min(.034,Math.max(.004,(now-(last||now-16))/1000)),r;last=now;tick=now;
+    if(!held){r=spring(ry,vy,0,K,Z,dt);ry=r[0];vy=r[1];r=spring(rx,vx,0,K,Z,dt);rx=r[0];vx=r[1]}
+    r=spring(sc,vs,held?1.025:1,320,.9,dt);sc=r[0];vs=r[1];
     put();
-    if(!held&&Math.abs(ry)<.02&&Math.abs(vy)<.05&&Math.abs(rx)<.02&&Math.abs(vx)<.05&&Math.abs(sc-1)<.0005){ry=rx=vy=vx=0;sc=1;put();last=0;return}
+    if(!held&&Math.abs(ry)<.03&&Math.abs(vy)<.15&&Math.abs(rx)<.03&&Math.abs(vx)<.15&&Math.abs(sc-1)<.0005&&Math.abs(vs)<.01){ry=rx=vy=vx=vs=0;sc=1;put();last=0;return}
     raf=requestAnimationFrame(loop)}
-  function go(){if(!raf){last=0;raf=requestAnimationFrame(loop)}}
+  function go(){var n=performance.now();if(raf&&n-tick<120)return;if(raf)cancelAnimationFrame(raf);tick=n;raf=requestAnimationFrame(loop)}
   function gone(){used=true;if(hint)hint.classList.add('gone')}
-  function tanh(x){var e=Math.exp(2*x);return (e-1)/(e+1)}
-  p.addEventListener('pointerdown',function(e){if(e.button>0)return;drag=true;cap=false;moved=0;touch=e.pointerType!=='mouse';lx=e.clientX;ly=e.clientY;oy=0;ox=0});
-  p.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly;
+  function D(){return touch?105:160}
+  p.addEventListener('pointerdown',function(e){if(e.button>0)return;drag=true;cap=false;moved=0;touch=e.pointerType!=='mouse';lx=e.clientX;ly=e.clientY;hist=[]});
+  p.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx,dy=e.clientY-ly,now=performance.now();
     moved+=Math.abs(dx)+Math.abs(dy);
-    if(moved>(touch?3:6)&&!cap){cap=true;held=true;p.classList.add('grab');gone();try{p.setPointerCapture(e.pointerId)}catch(_){}
-      /* start from where the phone is now, so grabbing it mid-bounce never jumps */
-      oy=Math.atanh?Math.atanh(Math.max(-.97,Math.min(.97,ry/MY)))*(touch?95:150):0;ox=Math.atanh?Math.atanh(Math.max(-.97,Math.min(.97,rx/MX)))*150:0}
-    if(cap){oy+=dx;ty=MY*tanh(oy/(touch?95:150));if(!touch){ox-=dy;tx=MX*tanh(ox/150)}go()}
+    if(moved>(touch?3:6)&&!cap){cap=true;held=true;vy=vx=0;p.classList.add('grab');gone();try{p.setPointerCapture(e.pointerId)}catch(_){}
+      oy=atanh(ry/MY)*D();ox=atanh(rx/MX)*160}
+    if(cap){oy+=dx;ry=MY*tanh(oy/D());if(!touch){ox-=dy;rx=MX*tanh(ox/160)}
+      hist.push([now,ry,rx]);while(hist.length>2&&now-hist[0][0]>90)hist.shift();put();go()}
     lx=e.clientX;ly=e.clientY});
-  function up(){if(!drag)return;drag=false;cap=false;held=false;p.classList.remove('grab');go()}
+  function up(){if(!drag)return;drag=false;
+    if(cap&&hist.length>1){var h=hist[0],t=(performance.now()-h[0])/1000;if(t>.008){vy=Math.max(-700,Math.min(700,(ry-h[1])/t));vx=Math.max(-500,Math.min(500,(rx-h[2])/t))}}
+    cap=false;held=false;p.classList.remove('grab');go()}
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){p.addEventListener(n,up)});
   p.addEventListener('click',function(e){if(moved>(touch?3:6)){e.preventDefault();e.stopPropagation()}moved=0},true);
   p.addEventListener('dragstart',function(e){e.preventDefault()});
   /* one gentle tilt when it first comes into view, so people see it is a real object (never with Reduce Motion) */
   if(!rm&&IO){var seen=false,io=new IntersectionObserver(function(es){if(seen||!es[0].isIntersecting)return;seen=true;io.disconnect();
     var it=$('#intro'),wait=it&&getComputedStyle(it).visibility!=='hidden'&&getComputedStyle(it).display!=='none'?5400:1300;
-    setTimeout(function(){if(!used&&!drag){vy=-150;vx=40;go()}},wait)},{threshold:.6});io.observe(p)}
+    setTimeout(function(){if(!used&&!drag){vy=-320;vx=70;go()}},wait)},{threshold:.6});io.observe(p)}
 })();
 
   /* ---- mission: words light up as the line scrolls into view ---- */
