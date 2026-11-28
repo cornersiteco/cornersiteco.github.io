@@ -32,7 +32,7 @@
 <body class="A-<%= c.art %> P-<%= c.pal_name %> V<%= c.v %> <%= c.flags %><%= t['dark'] ? ' is-dark' : '' %>"<% if c.week %> data-week="<%= e c.week_json %>" data-tz="<%= c.tz %>"<% end %>>
 <% if s['final'] || s['no_banner'] -%>
 <% elsif s['sample'] -%>
-<div class="ban"><p><span class="tag">Sample</span> A <b>sample site</b> for a fictional business, made by <a href="<%= HOME %>">Corner Site Co.</a> to show the kind of site we build.<%= c.np > 0 ? ' Photos via Unsplash.' : '' %></p></div>
+<%# samples open straight on the site (owner, Nov 28); the footer says it is a fictional sample and credits the photos %>
 <% else -%>
 <div class="ban"><p class="bd"><span class="b1"><span class="tag">Draft</span> Made for <%= e s['name'] %> by <a href="<%= HOME %>">Corner Site Co.</a></span><span class="bs"> · </span><span class="b2"><span>Not their official site<%= c.np > 0 ? ' · Stock photos' : '' %></span> <a class="dl" href="#make-it-yours">Make it yours &darr;</a></span></p></div>
 <% end -%>
@@ -112,7 +112,7 @@
   </form>
 </div></section>
 <% end -%>
-<footer class="foot"><div class="foot-w"><span><%= s['final'] ? '&copy; ' : '' %><%= e s['name'] %><%= c.addr? ? ' · ' + e(s['address']) : '' %></span><% if !s['final'] || s['credit'] %><span><%= s['final'] ? 'Website' : (s['sample'] ? 'Sample site' : 'Draft') %> by <a href="<%= HOME %>">Corner Site Co.</a></span><% end %></div></footer>
+<footer class="foot"><div class="foot-w"><span><%= s['final'] ? '&copy; ' : '' %><%= e s['name'] %><%= c.addr? ? ' · ' + e(s['address']) : '' %></span><% if !s['final'] || s['credit'] %><span><%= s['final'] ? 'Website' : (s['sample'] ? 'Sample site for a fictional business,' : 'Draft') %> by <a href="<%= HOME %>">Corner Site Co.</a><%= (s['sample'] && c.np > 0) ? ' · Photos via Unsplash' : '' %></span><% end %></div></footer>
 
 <% acts = c.actions.first(2) -%>
 <% unless acts.empty? -%>
