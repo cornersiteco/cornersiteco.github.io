@@ -694,6 +694,7 @@
   .cn{position:relative;overflow:hidden;overflow:clip;background:linear-gradient(180deg,#fff 0%,#f4f8fd 26%,#edf4fc 100%)}
   .cn .sec{padding-bottom:0;position:relative;z-index:1}
   .cn-sky{position:absolute;left:0;right:0;top:0;height:clamp(520px,50vw,740px);background:url(/assets/sky/dawn-over-canada-1376.jpg) center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.5) 52%,transparent 74%);mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.5) 52%,transparent 74%);pointer-events:none}
+  @media (max-width:700px){.hero.cine::before{height:max(92vh,640px);background-position:center,38% 55%}}
   @media (max-width:700px){.cn-sky{background-image:url(/assets/sky/dawn-over-canada-800.jpg);background-position:center 0%;height:clamp(460px,125vw,580px)}}
   .cn .hd .sub{color:#3a4859;text-shadow:0 1px 14px rgba(255,255,255,.7)}
   .cn-map{position:relative;z-index:1;height:clamp(420px,50vw,720px);margin-top:clamp(-28px,-2vw,-8px);touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -839,6 +840,27 @@
   .aichip i{font-style:normal;color:var(--link)}
   .aidot{width:10px;height:10px;border-radius:50%;background:conic-gradient(#0a66e8,#35c3ee,#7a5cf0,#F2A93B,#0a66e8);box-shadow:0 0 10px rgba(53,195,238,.8);animation:aispin 3s linear infinite}
   @keyframes aispin{to{transform:rotate(1turn)}}
+
+  /* ===== cinematic sky hero (2026-11-28, owner: 'too texty, more visual, awe inspiring') ===== */
+  .hero.cine{background:#fbfcfe}
+  .hero.cine::before{inset:0 0 auto 0;height:max(100vh,760px);background:linear-gradient(180deg,rgba(251,252,254,0) 0%,rgba(251,252,254,0) 70%,rgba(251,252,254,.8) 90%,#fbfcfe 100%),url(/assets/sky/dawn-over-canada-1376.jpg) center 55%/cover no-repeat;animation:skyDrift 40s ease-in-out infinite alternate;transform-origin:50% 60%}
+  @keyframes skyDrift{from{transform:scale(1.03)}to{transform:scale(1.1) translate3d(0,-1%,0)}}
+  .hero.cine .hsky{opacity:.35;height:55%;bottom:14%}
+  .hero.cine .hglobe{display:none}
+  .hero.cine .hero-g{grid-template-columns:1fr;grid-auto-flow:row;justify-items:center;text-align:center;padding-top:clamp(56px,9vw,120px)}
+  .hero.cine .hero-copy{align-items:center;max-width:1000px}
+  .hero.cine h1{font-size:clamp(44px,6vw,86px);text-wrap:balance;line-height:1;letter-spacing:-.045em;text-shadow:0 2px 30px rgba(255,255,255,.55)}
+  .hero.cine h1 .a{color:#45658c}
+  .hero.cine .lead{max-width:34em;margin-left:auto;margin-right:auto;font-size:clamp(18px,1.6vw,22px);color:#1f3550}
+  .hero.cine .ctas{justify-content:center}
+  .hero.cine .ctas .more{min-height:48px;padding:0 20px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 10px 24px -14px rgba(9,40,90,.5)}
+  .hero.cine .ctas .more:hover{background:#fff;text-decoration:none}
+  .hero.cine .lead{text-shadow:0 1px 18px rgba(255,255,255,.7)}
+  .hero.cine .eyebrow{color:#0952bd}
+  @media (min-width:901px){.hero.cine .stage{margin-top:clamp(24px,4vw,56px);width:min(860px,100%)}.hero.cine .st3{margin:0 auto}}
+  .hero-foot{grid-column:1/-1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 var(--pad) clamp(40px,5vw,64px)}
+  .hero-foot .fine{max-width:44em;margin:0 auto}
+  @media (prefers-reduced-motion:reduce){.hero.cine::before{animation:none}}
 </style>
 <script>(function(){var d=document.documentElement;try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var ref=document.referrer,own=false;try{own=!!ref&&new URL(ref).host===location.host}catch(x){}var seen=false;try{seen=false}catch(z){}if(own||seen){d.classList.add('no-intro')}else{d.classList.add('intro-on');if(rm)d.classList.add('intro-rm')}}catch(e){d.classList.add('no-intro')}})();</script>
 </head>
@@ -878,7 +900,7 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
 </div></header>
 
 <main>
-<section id="top" class="hero">
+<section id="top" class="hero cine">
   <canvas class="light" id="light" aria-hidden="true"></canvas>
   <div class="hsky" aria-hidden="true"></div>
   <canvas class="hglobe" id="hglobe" aria-hidden="true"></canvas>
@@ -887,10 +909,8 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       <a class="pill" href="#free"><b>New</b>Our first 3 clients get their website free <i>&rsaquo;</i></a>
       <p class="eyebrow">AI-ready websites for small businesses across Canada</p>
       <h1><span class="a">Your new website, built first.</span> <span>See it, then pay.</span></h1>
-      <p class="lead">A clean, fast website for your shop, salon, trade or restaurant. We build your homepage first, from your Google listing and reviews, so you see it on your phone before you pay a cent. Live in about a week.</p>
+      <p class="lead">Built from your Google listing, on your phone in a day. You pay only if you love it.</p>
       <div class="ctas"><a class="btn primary" href="#start">See your free draft</a><a class="more" href="#compare">Compare your options</a></div>
-      <p class="fine">$20/month with $0 upfront, or $490 once, + your web address (about $20/year). Pay only after you approve the finished site.</p>
-      <a class="aichip" href="/ai-check/"><span class="aidot" aria-hidden="true"></span>Free: can AI see your business? Take the 2-minute check <i>&rsaquo;</i></a>
     </div>
     <div class="stage" id="stage">
       <div class="st3" id="st3">
@@ -927,7 +947,11 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
         <div class="dots" id="dots"><button type="button" class="dot on" aria-label="Show sample 1: Sharp &amp; Co. Barbers" aria-current="true"><i></i></button><button type="button" class="dot" aria-label="Show sample 2: Halcyon Nail &amp; Lash"><i></i></button><button type="button" class="dot" aria-label="Show sample 3: Larkspur Kitchen"><i></i></button><button type="button" class="dot" aria-label="Show sample 4: Maple &amp; Main Café"><i></i></button><button type="button" class="dot" aria-label="Show sample 5: Northside Auto Care"><i></i></button></div>
       </div>
     </div>
+  <div class="hero-foot">
+    <p class="fine">$20/month with $0 upfront, or $490 once, + your web address (about $20/year). Pay only after you approve the finished site.</p>
+    <a class="aichip" href="/ai-check/"><span class="aidot" aria-hidden="true"></span>Free: can AI see your business? Take the 2-minute check <i>&rsaquo;</i></a>
   </div>
+</div>
   <p class="cap">Sample sites we built for fictional businesses. Tap the phone to open one. Your free draft starts from your real Google listing.</p>
   <div class="strip" aria-label="Corner Site Co. at a glance"><div class="w">
     <dl class="stats">
