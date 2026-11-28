@@ -121,11 +121,11 @@
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;justify-self:center;width:100%}
 .dev{position:relative;width:clamp(250px,21vw,300px);container-type:inline-size}
 .dev-glow{position:absolute;z-index:-1;left:-34%;right:-34%;top:6%;bottom:-4%;background:radial-gradient(50% 50% at 50% 52%,rgba(10,102,232,.24),rgba(53,195,238,.1) 48%,rgba(251,252,254,0) 72%);filter:blur(18px);pointer-events:none}
-.dev-b{position:relative;border-radius:17.4cqw;padding:1.05cqw;background:linear-gradient(152deg,#f2f4f7,#a3adb8 16%,#eef1f4 38%,#8a95a1 66%,#dfe4ea 86%,#b9c2cc);box-shadow:0 0 0 .5px rgba(11,27,46,.45),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
-.dev-b::before,.dev-b::after{content:"";position:absolute;width:.9cqw;border-radius:.6cqw;background:linear-gradient(90deg,#8a95a1,#c9d0d8)}
-.dev-b::before{left:-.75cqw;top:19%;height:6.5%;box-shadow:0 11cqw 0 #a3adb8,0 22cqw 0 #a3adb8}
+.dev-b{position:relative;border-radius:17.4cqw;padding:1.05cqw;background:linear-gradient(145deg,#a3acba,#454d5c 15%,#1a1f29 48%,#2a313d 70%,#4f5867 85%,#aab3c1);box-shadow:0 0 0 .5px rgba(0,0,0,.7),inset 0 0 0 .5px rgba(255,255,255,.22),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
+.dev-b::before,.dev-b::after{content:"";position:absolute;width:.9cqw;border-radius:.6cqw;background:linear-gradient(90deg,#2a313d,#5b6473)}
+.dev-b::before{left:-.75cqw;top:19%;height:6.5%;box-shadow:0 11cqw 0 #3a4150,0 22cqw 0 #3a4150}
 .dev-b::after{right:-.75cqw;top:27%;height:11%}
-.dev-z{position:relative;border-radius:16.4cqw;padding:3.3cqw;background:#07090c}
+.dev-z{position:relative;border-radius:16.4cqw;padding:2.6cqw;background:#050608}
 .dev-z::after{content:"";position:absolute;z-index:6;top:5.6cqw;left:50%;width:29%;height:8.4cqw;transform:translateX(-50%);background:#000;border-radius:99px;pointer-events:none}
 .dev-s{position:relative;display:flex;flex-direction:column;aspect-ratio:390/844;border-radius:13.2cqw;overflow:hidden;background:var(--sb);color:var(--sf);isolation:isolate;transition:background-color .9s ease,color .9s ease;-webkit-tap-highlight-color:transparent}
 .dev-s:hover{text-decoration:none}
@@ -464,6 +464,8 @@
 .contact-bg::before{content:"";position:absolute;inset:-6%;background:url(/assets/art/clouds.jpg) center/cover no-repeat;filter:saturate(1.6) contrast(1.06);animation:drift 40s ease-in-out infinite alternate;pointer-events:none}
 .contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbfcfe 0%,rgba(251,252,254,0) 16%,rgba(251,252,254,0) 84%,#fbfcfe 100%);pointer-events:none}
 .contact-bg>.w{position:relative;z-index:1}
+@keyframes devFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media (prefers-reduced-motion:reduce){.st3 .dev{animation:none!important}}
 @keyframes drift{from{transform:scale(1.02) translate3d(-1.5%,0,0)}to{transform:scale(1.09) translate3d(1.5%,-1.2%,0)}}
 
   /* footer */
@@ -589,7 +591,7 @@
   .wsc.on{opacity:1}
   .win-s::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%);pointer-events:none}
   .st3 .dev{position:absolute;right:3%;bottom:0;width:39.5%;transform:rotateY(calc(-11deg + var(--mx)*2.4deg)) rotateX(calc(5deg + var(--my)*-2.4deg)) translateZ(70px);will-change:transform}
-  .st3 .dev-b{box-shadow:0 0 0 .5px rgba(11,27,46,.45),1px 1px 0 #9aa5b1,2px 2px 0 #8d98a4,3px 3px 0 #a9b3bd,4px 4px 0 #c5cdd5,0 60px 90px -40px rgba(9,40,90,.6),0 34px 60px -34px rgba(11,27,46,.45)}
+  .st3 .dev-b{box-shadow:0 0 0 .5px rgba(0,0,0,.7),1px 1px 0 #3a4150,2px 2px 0 #2c323d,3px 3px 0 #353c48,4px 4px 0 #4f5867,0 60px 90px -40px rgba(9,40,90,.6),0 34px 60px -34px rgba(11,27,46,.45)}
   .fl{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;padding:11px 16px 11px 11px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 0 0 1px rgba(11,27,46,.06),0 1px 2px rgba(11,27,46,.06),0 22px 44px -18px rgba(9,60,140,.45);font-size:13px;line-height:1.3;color:var(--muted);white-space:nowrap;animation:bob 7s ease-in-out infinite alternate}
   .fl b{display:block;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.012em}
   .fl-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--ocean)}
@@ -627,7 +629,7 @@
   .ph3{position:relative;transform:rotateY(-17deg) rotateX(8deg) rotateZ(2deg);transform-style:preserve-3d;transition:transform 1.1s var(--ease);will-change:transform}
   .ph3.view{transform:rotateY(-5deg) rotateX(2deg) rotateZ(0deg) scale(1.04)}
   .hw-dev{width:clamp(250px,23vw,304px)}
-  .hw-dev .dev-b{box-shadow:0 0 0 .5px rgba(11,27,46,.45),1px 1px 0 #98a3af,2px 2px 0 #8a95a1,3px 3px 0 #96a1ad,4px 4px 0 #aab4be,5px 5px 0 #c2cad2,6px 6px 0 #d9dfe5,26px 60px 70px -30px rgba(9,40,90,.5),50px 90px 110px -50px rgba(9,40,90,.45)}
+  .hw-dev .dev-b{box-shadow:0 0 0 .5px rgba(0,0,0,.7),1px 1px 0 #3a4150,2px 2px 0 #2c323d,3px 3px 0 #2f3642,4px 4px 0 #3a4150,5px 5px 0 #4f5867,6px 6px 0 #6b7483,26px 60px 70px -30px rgba(9,40,90,.5),50px 90px 110px -50px rgba(9,40,90,.45)}
   .hw-floor{position:absolute;left:8%;right:-14%;bottom:-7%;height:12%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(9,40,90,.28),rgba(9,40,90,0) 70%);filter:blur(10px);pointer-events:none}
   /* the thread */
   .tp{position:relative;display:flex;flex-direction:column;aspect-ratio:390/844;border-radius:13.2cqw;overflow:hidden;background:#fff;color:var(--ink);isolation:isolate;font-size:4.15cqw;line-height:1.3;letter-spacing:-.01em}
@@ -736,8 +738,8 @@
     .hero-g{grid-template-columns:1fr}
     .st3{width:auto;max-width:none;aspect-ratio:auto;perspective:none;display:grid;justify-items:center}
     .win,.fl{display:none}
-    .st3 .dev{position:relative;right:auto;bottom:auto;width:clamp(250px,21vw,300px);transform:none}
-    .st3 .dev-b{box-shadow:0 0 0 .5px rgba(11,27,46,.45),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
+    .st3 .dev{position:relative;right:auto;bottom:auto;width:clamp(250px,21vw,300px);transform:perspective(1300px) rotateY(-9deg) rotateX(4deg) rotateZ(1deg);animation:devFloat 7s ease-in-out infinite}
+    .st3 .dev-b{box-shadow:0 0 0 .5px rgba(0,0,0,.7),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
     .hw{grid-template-columns:1fr}
     .hw-v{order:-1;padding-bottom:8px}
     .hw-dev{width:min(264px,68vw)}
