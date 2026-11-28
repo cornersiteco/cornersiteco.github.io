@@ -19,3 +19,13 @@ a{color:var(--accent2)}
 .cta-band h2,.cta-band p{color:var(--ink)}
 @keyframes gv7drift{from{transform:scale(1.02) translate3d(-1.5%,0,0)}to{transform:scale(1.09) translate3d(1.5%,-1.2%,0)}}
 @media (prefers-reduced-motion:reduce){.cta-band::before{animation:none}}
+/* open-sky page headers (all guides) + interactive orbit globe on product pages (2026-11-28) */
+.pagehero,.ai-hero{position:relative;overflow:hidden;overflow:clip;isolation:isolate;background:linear-gradient(180deg,#a9cff5 0%,#c9e2fa 34%,#e6f1fd 70%,#fbfcfe 100%)}
+.pagehero::before,.ai-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(30% 50% at 84% 0%,rgba(255,221,160,.75) 0%,rgba(255,234,200,.3) 45%,rgba(255,255,255,0) 75%)}
+.pagehero::after,.ai-hero::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-8%;height:75%;z-index:-1;background:url(/assets/art/clouds.jpg) center 60%/cover no-repeat;opacity:.5;filter:saturate(1.25);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 50%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 50%,#000 75%,transparent 100%);animation:gv7drift 60s ease-in-out infinite alternate}
+.pagehero h1,.ai-hero h1{color:#0b1b2e}
+.pagehero p,.ai-hero p{color:#31445a}
+.pg-orbit{position:relative;height:clamp(230px,30vw,360px);margin-top:8px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.pg-orbit canvas{position:absolute;left:50%;top:calc(16px - .1 * min(1100px,150vw));width:min(1100px,150vw);aspect-ratio:1;height:auto;transform:translateX(-50%);cursor:grab;touch-action:pan-y}
+.pg-orbit canvas.grab{cursor:grabbing}
+.pg-orbit .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;font-size:12.5px;color:#31445a;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px 12px;border-radius:999px;box-shadow:0 0 0 1px rgba(11,27,46,.06);pointer-events:none;white-space:nowrap}
