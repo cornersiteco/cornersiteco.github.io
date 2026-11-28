@@ -1,21 +1,19 @@
-<header class="sbar"><div class="w">
+<header class="sbar hov"><div class="w">
   <span class="id"><%= tx name %></span>
   <nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Visit</a></nav>
-  <span class="r"><%= now %></span>
 </div></header>
 <main id="top">
-<section class="sheet"><div class="w">
-  <div class="s-grid<%= ph?(0) ? '' : ' solo' %>">
-    <div class="s-main">
-      <p class="lab"><%= area_html(' <i aria-hidden="true">/</i> ', 40) %></p>
-      <h1 class="name"><%= name_h %></h1>
-      <p class="lede"><%= tx lede %></p>
-      <div class="acts"><%= action_btns(icons: true) %></div>
-    </div>
-<% if ph?(0) -%>
-    <div class="s-fig"><%= ph(0, 1200, cls: 'tick', sizes: '(min-width:860px) 44vw, 100vw', lazy: false) %></div>
-<% end -%>
+<section class="<%= cine_cls %> sheet">
+  <%= hero_ph %>
+  <div class="w cine-w">
+    <p class="lab"><%= area_html(' <i aria-hidden="true">/</i> ', 40) %></p>
+    <h1 class="name"><%= name_h %></h1>
+    <p class="lede"><%= tx lede %></p>
+    <div class="meta"><%= badge %><%= now %></div>
+    <div class="acts"><%= action_btns(icons: true) %></div>
   </div>
+</section>
+<section class="specs-s"><div class="w">
   <dl class="specs">
 <% if addr? -%>
     <div><dt>Location</dt><dd><%= addr_html %><span class="sub"><a class="tl" href="<%= dir %>" target="_blank" rel="noopener">Directions</a><%= copy_addr %></span></dd></div>

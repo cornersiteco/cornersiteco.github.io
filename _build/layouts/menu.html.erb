@@ -1,40 +1,40 @@
-<header class="top"><div class="w">
-  <span class="top-l"><%= now %></span>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#visit">Visit</a><%= primary_link('tl') %></nav>
+<header class="top hov"><div class="w">
+  <span class="top-l"><%= area_html(' <i aria-hidden="true">&middot;</i> ', 99) %></span>
+  <nav aria-label="Main"><a href="#services"><%= food? ? 'Menu' : 'In store' %></a><a href="#about">About</a><a href="#visit">Visit</a><%= primary_link('tl') %></nav>
 </div></header>
 <main id="top">
-<section class="stage<%= np > 0 ? '' : ' solo' %>"><div class="w">
-  <div class="board">
+<section class="<%= cine_cls %> stage">
+  <%= hero_ph %>
+  <div class="w cine-w">
     <p class="est"><%= area_html(' <i aria-hidden="true">&middot;</i> ', 29) %></p>
     <h1 class="name"><%= name_h %></h1>
     <p class="lede"><%= tx lede %></p>
-    <div class="orn" aria-hidden="true"></div>
-    <div id="services">
-      <h2 class="bh"><%= svc_title %></h2>
-      <ul class="items">
-<% services.each do |title, desc, _| -%>
-        <li><h3><%= tx title %></h3><p><%= tx desc %></p></li>
-<% end -%>
-      </ul>
-      <%= menu_html %>
-      <%= menu.empty? ? svc_note : '' %>
-    </div>
-    <div class="bfoot">
-      <%= rating_line %>
-      <%= week ? '' : (hours_note? ? hours_note_html : today_line) %>
-      <div class="acts"><%= action_btns %></div>
-    </div>
+    <div class="meta"><%= badge %><%= week ? now : (hours_note? ? hours_note_html : today_line) %></div>
+    <div class="acts"><%= action_btns %></div>
   </div>
-<% if np > 0 -%>
-  <div class="side k<%= [np, 2].min %>">
-    <%= ph(0, 1000, cls: 's-a', sizes: '(min-width:860px) 40vw, 100vw', lazy: false) %>
-    <%= ph(1, 800, cls: 's-b', sizes: '(min-width:860px) 40vw, 100vw') %>
+</section>
+<section class="carte<%= ph?(1) ? '' : ' solo' %>"><div class="w">
+  <div class="board" id="services">
+    <div class="orn" aria-hidden="true"></div>
+    <h2 class="bh"><%= svc_title %></h2>
+    <ul class="items">
+<% services.each do |title, desc, _| -%>
+      <li><h3><%= tx title %></h3><p><%= tx desc %></p></li>
+<% end -%>
+    </ul>
+    <%= menu_html %>
+    <%= menu.empty? ? svc_note : '' %>
+  </div>
+<% if ph?(1) -%>
+  <div class="side">
+    <%= ph(1, 1000, cls: 's-a', sizes: '(min-width:860px) 40vw, 100vw') %>
   </div>
 <% end -%>
 </div></section>
 
 <section id="about" class="sec about"><div class="w">
   <div class="card">
+    <%= score_html %>
     <h2><%= tx about_h %></h2>
     <p><%= tx s['about'] %></p>
     <%= about_link %>
