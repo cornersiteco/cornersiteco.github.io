@@ -116,7 +116,7 @@
 
 <% acts = c.actions.first(2) -%>
 <% unless acts.empty? -%>
-<div class="mbar"><% acts.each_with_index do |x, i| -%><a class="<%= i == 0 ? 'mp' : 'mq' %>" href="<%= e x[:href] %>"<%= x[:ext] ? ' target="_blank" rel="noopener"' : '' %>><%= icon((x[:k] == 'book' && s['book_label'].to_s =~ /order/i) ? 'bag' : x[:k], 18) %><%= e(x[:k] == 'book' ? (s['book_label'] ? s['book_label'].split.first : 'Book') : (x[:k] == 'phone' ? 'Call' : (x[:k] == 'mail' ? 'Email' : 'Directions'))) %></a><% end -%></div>
+<div class="mbar is-away"><% acts.each_with_index do |x, i| -%><a class="<%= i == 0 ? 'mp' : 'mq' %>" href="<%= e x[:href] %>"<%= x[:ext] ? ' target="_blank" rel="noopener"' : '' %>><%= icon((x[:k] == 'book' && s['book_label'].to_s =~ /order/i) ? 'bag' : x[:k], 18) %><%= e(x[:k] == 'book' ? (s['book_label'] ? s['book_label'].split.first : 'Book') : (x[:k] == 'phone' ? 'Call' : (x[:k] == 'mail' ? 'Email' : 'Directions'))) %></a><% end -%></div>
 <% end -%>
 
 <script>
@@ -134,7 +134,8 @@ document.querySelectorAll('.copy').forEach(function(c){c.addEventListener('click
 if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});})});
 /* the phone bar steps aside while the page's own buttons are on screen, so the same action is never shown twice */
 var mb=document.querySelector('.mbar'),ha=document.querySelector('main .acts');
-if(mb&&ha&&'IntersectionObserver' in window){new IntersectionObserver(function(en){mb.classList.toggle('is-away',en[0].isIntersecting)},{threshold:.6}).observe(ha)}
+/* it waits until those buttons have fully scrolled away, so it never sits on top of a half-visible button row */
+if(mb){if(ha&&'IntersectionObserver' in window){new IntersectionObserver(function(en){var x=en[0];mb.classList.toggle('is-away',x.isIntersecting||x.boundingClientRect.top>0)},{threshold:0}).observe(ha)}else mb.classList.remove('is-away')}
 /* brand fonts: measure the name in the real font and make it fit (poster lines fill the width; other names only ever shrink) */
 if(b.classList.contains('bfit')&&document.fonts){var cv=document.createElement('canvas').getContext('2d');
 function em(el,x){var cs=getComputedStyle(el),tt=cs.textTransform,fs=parseFloat(cs.fontSize)||1;x=tt=='uppercase'?x.toUpperCase():tt=='lowercase'?x.toLowerCase():x;cv.font=cs.fontStyle+' '+cs.fontWeight+' 100px '+cs.fontFamily;return cv.measureText(x).width/100+(parseFloat(cs.letterSpacing)||0)/fs*x.length}
