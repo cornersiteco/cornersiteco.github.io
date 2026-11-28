@@ -90,6 +90,10 @@ def local_business_ld(s)
     h['address'] = a
   end
   h['sameAs'] = s['same_as'] if s['same_as']
+  h['description'] = s['sub'].to_s if s['sub'].to_s != ''
+  h['areaServed'] = h['address']['addressLocality'] if h['address']
+  svc = Array(s['services']).map { |x| x.is_a?(Array) ? x[0].to_s : x.to_s }.reject { |n| n.empty? || n =~ /\Abook/i }
+  h['hasOfferCatalog'] = { '@type' => 'OfferCatalog', 'name' => 'Services', 'itemListElement' => svc.map { |n| { '@type' => 'Offer', 'itemOffered' => { '@type' => 'Service', 'name' => n } } } } unless svc.empty?
   JSON.generate(h).gsub('<', '<')
 end
 
@@ -634,6 +638,16 @@ SITES.each do |s|
   page_css = minify(BASE_CSS + css)
   out = File.join(ROOT, 'out', s['dir'], s['slug']); FileUtils.mkdir_p(out)
   File.write(File.join(out, 'index.html'), SHELL.result(binding))
+  if s['final']   # AI-readable plain summary for assistants (llms.txt), finished client sites only
+    svc = Array(s['services']).reject { |x| (x.is_a?(Array) ? x[0] : x).to_s =~ /\Abook/i }.map { |x| x.is_a?(Array) ? "- #{x[0]}#{x[1].to_s.empty? ? '' : ': ' + x[1]}" : "- #{x}" }
+    lines = ["# #{s['name']}", '', "> #{s['sub']}", '']
+    lines << "Address: #{s['address']}" unless s['address'].to_s.empty?
+    lines << "Phone: #{s['phone'] || s['tel']}" unless (s['phone'] || s['tel']).to_s.empty?
+    lines << "Hours: #{s['hours']}" unless s['hours'].to_s.empty?
+    lines << "Website: #{s['canonical']}" if s['canonical']
+    lines += ['', '## Services', *svc] unless svc.empty?
+    File.write(File.join(out, 'llms.txt'), lines.join("\n") + "\n")
+  end
   index << [s['dir'], s['slug'], s['name'], c.art, c.pal_name, c.v]
   puts "built #{s['dir']}/#{s['slug']}  [#{c.art}/#{c.pal_name}/v#{c.v}]"
 end
