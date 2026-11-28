@@ -814,6 +814,26 @@
   .hero h1 .a{color:#5a7699}
   .hero .eyebrow{color:#0952bd}
   @media (max-width:900px){.hglobe{right:-30%;top:auto;bottom:24%;width:125vw;opacity:0}.hglobe.on{opacity:.85}}
+
+  /* more ways we help: open-sky band with glass cards (2026-11-28) */
+  .more-sky{position:relative;overflow:hidden;overflow:clip;isolation:isolate;background:linear-gradient(180deg,#fbfcfe 0%,#d9eafc 30%,#c3dcf8 62%,#eaf3fd 100%)}
+  .more-sky::before{content:"";position:absolute;inset:-6%;z-index:-1;background:url(/assets/art/clouds.jpg) center 70%/cover no-repeat;opacity:.5;filter:saturate(1.3);-webkit-mask-image:linear-gradient(180deg,transparent 5%,#000 45%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 5%,#000 45%,#000 75%,transparent 100%);animation:drift 50s ease-in-out infinite alternate}
+  .xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,56px)}
+  .xc{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(24px,2.6vw,32px);border-radius:26px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 0 0 1px rgba(11,27,46,.05),0 30px 60px -34px rgba(9,60,140,.45);color:var(--ink);text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .xc:hover{text-decoration:none;transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,255,255,.8) inset,0 0 0 1px rgba(11,27,46,.06),0 40px 70px -34px rgba(9,60,140,.6)}
+  .xi{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0a66e8,#35c3ee);color:#fff;box-shadow:0 10px 22px -10px rgba(10,102,232,.7)}
+  .xc:nth-child(2) .xi{background:linear-gradient(135deg,#7a5cf0,#35c3ee)}
+  .xc:nth-child(3) .xi{background:linear-gradient(135deg,#F2A93B,#ef7d3c)}
+  .xt{margin-top:8px;font-size:14px;font-weight:600;color:var(--ocean)}
+  .xh{font-size:clamp(21px,2vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .xd{font-size:15.5px;line-height:1.5;color:var(--ink2)}
+  .xp{margin-top:auto;padding-top:10px;font-size:14px;color:var(--muted)}
+  .xp b{color:var(--ink);font-size:17px}
+  .xgo{font-size:15px;font-weight:500;color:var(--link)}
+  .xgo::after{content:" \203A"}
+  @media (max-width:860px){.xg{grid-template-columns:1fr}}
+  /* airier open-sky tint on the light grey bands, site-wide on this page */
+  .bg-mist{background:linear-gradient(180deg,#f3f8fe 0%,#f9fbff 100%)}
 </style>
 <script>(function(){var d=document.documentElement;try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;var ref=document.referrer,own=false;try{own=!!ref&&new URL(ref).host===location.host}catch(x){}var seen=false;try{seen=false}catch(z){}if(own||seen){d.classList.add('no-intro')}else{d.classList.add('intro-on');if(rm)d.classList.add('intro-rm')}}catch(e){d.classList.add('no-intro')}})();</script>
 </head>
@@ -1152,20 +1172,33 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
   <p class="cols-foot rv">The whole deal fits on one page. <a class="more" href="/terms/" style="min-height:0;font-size:15px">Read the plain-language terms</a></p>
 </div></section>
 
-<section id="new" class="bg-mist"><div class="w sec split">
-  <div class="txt rv">
-    <span class="kick">Why trust a new studio?</span>
-    <h2>We're new. <span>Here's why that's safe for you.</span></h2>
-    <p class="body">Corner Site Co. is a new business, so we don't have reviews yet, and we won't fake any. Instead, we take the risk: you see your finished website before you pay a cent, and if it isn't right, you walk away.</p>
-  </div>
-  <div class="rv d1">
-    <h3 class="facts-h">Check us out</h3>
-    <ul class="facts">
-      <li><small>Registered</small>Registered Ontario business, no. 1001825094.</li>
-      <li><small>Small and local</small>Corner Site Co. is a small Ottawa business owned by Michael Braden. Text or call <a href="tel:+16139002378">(613) 900-2378</a>.</li>
-      <li><small>Ownership</small>Your web address is registered in your name. The site and its files are yours once paid (after 24 months on monthly).</li>
-      <li><small>No risk</small>No deposit, no card on file, nothing to cancel if you say no.</li>
-    </ul>
+<section id="more" class="more-sky" aria-labelledby="more-h"><div class="w sec">
+  <div class="hd c rv"><span class="kick">More ways we help</span><h2 id="more-h">Your website is the start. <span>Here&rsquo;s what else we do.</span></h2><p class="sub">Small, fixed-price extras that make sure customers can find you, wherever they look.</p></div>
+  <div class="xg">
+    <a class="xc rv" href="/google-profile-care/">
+      <span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.6" fill="currentColor"/></svg></span>
+      <span class="xt">Google Profile Care</span>
+      <span class="xh">Get chosen on Google Maps.</span>
+      <span class="xd">A free audit against the 3 best-rated businesses like yours nearby, then we fix your categories, hours, photos and links, and reply to your 30 most recent unanswered reviews, with your OK on every one.</span>
+      <span class="xp"><b>$225</b> once &middot; nothing monthly</span>
+      <span class="xgo">See Profile Care</span>
+    </a>
+    <a class="xc rv d1" href="/ai-check/">
+      <span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z" fill="currentColor"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></svg></span>
+      <span class="xt">AI visibility check</span>
+      <span class="xh">Can AI see your business?</span>
+      <span class="xd">More people ask Google&rsquo;s AI or ChatGPT where to go. Answer eight quick questions and see how readable your business is, with the one fix for each gap.</span>
+      <span class="xp"><b>Free</b> &middot; takes 2 minutes</span>
+      <span class="xgo">Take the check</span>
+    </a>
+    <a class="xc rv d2" href="/partners/">
+      <span class="xi" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 21V10l9-6 9 6v11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+      <span class="xt">For BIAs &amp; associations</span>
+      <span class="xh">A free draft for every member.</span>
+      <span class="xd">Share one link in your newsletter and any member can get a homepage draft built from their Google listing. No cost to you, and we never ask for your member list.</span>
+      <span class="xp"><b>Free</b> for associations</span>
+      <span class="xgo">Become a partner</span>
+    </a>
   </div>
 </div></section>
 
