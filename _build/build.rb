@@ -567,7 +567,7 @@ class Ctx
       %(<div class="mg"><h3>#{tx g['title']}</h3><ul>#{rows}</ul></div>)
     }.join
     note = blank?(s['menu_note']) ? (sample? ? 'Sample prices.' : (draft? ? 'Prices to confirm with the owner.' : '')) : s['menu_note']
-    %(<div class="menu">#{groups}</div>#{note.empty? ? '' : %(<p class="note">#{tx note}</p>)})
+    %(<div class="menu"#{menu.size > 1 ? ' data-tabs' : ''}>#{groups}</div>#{note.empty? ? '' : %(<p class="note">#{tx note}</p>)})
   end
   def areas_html
     a = Array(s['areas']); return '' if a.empty?
@@ -643,6 +643,21 @@ class Ctx
   def score_html
     return '' unless rating?
     %(<a class="score" href="#{maps}" target="_blank" rel="noopener"><span class="big">#{e s['rating']}</span><span class="sc-t"><span class="stars" aria-hidden="true">#{stars(s['rating'])}</span><span>#{e s['reviews']} Google reviews</span></span></a>)
+  end
+  # v4 (presentation only): the hours as a card. A header with the live open/closed line, a "today" bar the inline
+  # script fills from the same parsed week (hidden until it does), then the timetable. Nothing is shown that the entry lacks.
+  def hours_card(title = 'Hours')
+    return '' unless hours_table?
+    dl = week ? %(<div class="dayline" data-dayline hidden aria-hidden="true"><i class="dl-t"></i><i class="dl-o"></i><i class="dl-n"></i><span class="dl-a"></span><span class="dl-b"></span></div>) : ''
+    %(<div class="hcard"><div class="hc-h"><h3 class="hc-t">#{title}</h3>#{now('hc-now')}</div>#{dl}#{hours_html}</div>)
+  end
+  # the closing band: the name as a large wordmark over the palette's dark colour, with the page's own actions
+  def sig_name
+    art == 'poster' ? %(<span class="narrow">#{poster_name(6.8)}</span><span class="wide">#{poster_name(8.6)}</span>) : name_h
+  end
+  def nav_svc; food? ? 'Menu' : (svc_title == 'In store' ? 'In store' : 'Services') end
+  def short_label(x)
+    x[:k] == 'book' ? (s['book_label'] ? s['book_label'].split.first : 'Book') : (x[:k] == 'phone' ? 'Call' : (x[:k] == 'mail' ? 'Email' : 'Directions'))
   end
   def get_binding; binding end
 end
