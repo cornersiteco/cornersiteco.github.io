@@ -479,6 +479,35 @@
 .spin-hint{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border-radius:999px;font-size:12.5px;line-height:1;color:var(--ink2);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);box-shadow:0 0 0 1px rgba(11,27,46,.07),0 8px 20px -12px rgba(9,60,140,.45);transition:opacity .5s ease,transform .5s ease}
 .spin-hint svg{width:14px;height:14px;color:var(--ocean)}
 .spin-hint.gone{opacity:0;transform:translateY(-4px)}
+/* how it works (Nov 28 trim): three glass cards on one line, joined by a hairline with a travelling glow; no phone */
+#how .hw{display:block;margin-top:clamp(34px,4.6vw,60px)}
+#how .hw-steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+#how .hw-steps::before{content:"";position:absolute;left:6%;right:6%;top:52px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(10,102,232,0),rgba(10,102,232,.3) 12%,rgba(53,195,238,.3) 88%,rgba(53,195,238,0))}
+#how .hw-steps::after{content:"";position:absolute;top:48px;left:6%;width:110px;height:10px;border-radius:10px;background:radial-gradient(closest-side,rgba(53,195,238,.95),rgba(10,102,232,0));animation:howGlow 5.5s cubic-bezier(.45,.05,.3,1) infinite}
+@keyframes howGlow{0%{left:6%;opacity:0}12%,85%{opacity:1}100%{left:calc(94% - 110px);opacity:0}}
+#how .hs,.js #how .hs,.js #how .hs.on{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.4vw,30px);border-radius:26px;cursor:default;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,250,255,.9));box-shadow:0 0 0 1px rgba(11,27,46,.06),0 1px 2px rgba(11,27,46,.04),0 24px 50px -30px rgba(9,60,140,.4);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+#how .hs:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(10,102,232,.16),0 2px 4px rgba(11,27,46,.05),0 34px 60px -30px rgba(9,60,140,.52)}
+#how .hs-n,.js #how .hs .hs-n,.js #how .hs.on .hs-n,.js #how .hs.done .hs-n{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border-radius:15px;font-size:19px;font-weight:650;letter-spacing:-.02em;color:#fff;background:linear-gradient(145deg,#2f8cff,#0a66e8 55%,#0954c4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 6px #fff,0 0 0 7px rgba(10,102,232,.12),0 14px 24px -10px rgba(10,102,232,.75);cursor:default}
+#how .hs .bc-n{align-self:auto}
+#how .hs h3{margin-top:6px;font-size:clamp(21px,1.9vw,24px);letter-spacing:-.025em}
+#how .hs p{margin-top:10px;font-size:15.5px;line-height:1.55}
+#how .hs-bar{display:none}
+#how .tl-note{margin-top:24px;text-align:center}
+@media (max-width:899px){#how .hw-steps{grid-template-columns:1fr;gap:12px}
+  #how .hw-steps::before{left:45px;right:auto;top:34px;bottom:34px;width:2px;height:auto;background:linear-gradient(180deg,rgba(10,102,232,0),rgba(10,102,232,.3) 10%,rgba(53,195,238,.3) 90%,rgba(53,195,238,0))}
+  #how .hw-steps::after{display:none}
+  #how .hs,.js #how .hs,.js #how .hs.on{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;padding:20px 20px 20px 22px}
+  #how .hs-n,.js #how .hs .hs-n,.js #how .hs.on .hs-n,.js #how .hs.done .hs-n{grid-row:1/4;margin:0;width:44px;height:44px}
+  #how .hs .bc-n,#how .hs h3,#how .hs p{grid-column:2}}
+@media (prefers-reduced-motion:reduce){#how .hw-steps::after{animation:none;display:none}#how .hs{transition:none}}
+/* start: the draft request stands alone, centred, like an Apple sign-up card (Nov 28 trim: the three promises repeated the stats band) */
+#start{position:relative;overflow:hidden;overflow:clip}
+#start::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,140vw);height:620px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(10,102,232,.12),rgba(53,195,238,.06) 55%,rgba(255,255,255,0));pointer-events:none}
+#start .start{position:relative;grid-template-columns:1fr;justify-items:center}
+#start .qform{width:100%;max-width:540px}
+#start .qh{font-size:clamp(25px,2.4vw,30px);letter-spacing:-.03em;text-align:center}
+#start .qs{text-align:center;margin-left:auto;margin-right:auto;max-width:420px}
+#start .qn{text-align:center}
 @keyframes devFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @media (prefers-reduced-motion:reduce){.st3 .dev{animation:none!important}}
 @keyframes drift{from{transform:scale(1.02) translate3d(-1.5%,0,0)}to{transform:scale(1.09) translate3d(1.5%,-1.2%,0)}}
@@ -934,9 +963,9 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
         <div class="win" aria-hidden="true">
           <span class="card-bar"><i></i><i></i><i></i><b>Sample site</b></span>
           <span class="win-s" id="win-s">
-            <img class="wsc on" src="/assets/samples/sharp-and-co-desktop.jpg" width="1440" height="900" alt="" decoding="async">
+            <img class="wsc on" src="/assets/samples/larkspur-kitchen-desktop.jpg" width="1440" height="900" alt="" decoding="async">
+            <img class="wsc" data-src="/assets/samples/sharp-and-co-desktop.jpg" width="1440" height="900" alt="" decoding="async">
             <img class="wsc" data-src="/assets/samples/halcyon-nail-and-lash-desktop.jpg" width="1440" height="900" alt="" decoding="async">
-            <img class="wsc" data-src="/assets/samples/larkspur-kitchen-desktop.jpg" width="1440" height="900" alt="" decoding="async">
             <img class="wsc" data-src="/assets/samples/maple-and-main-desktop.jpg" width="1440" height="900" alt="" decoding="async">
             <img class="wsc" data-src="/assets/samples/northside-auto-desktop.jpg" width="1440" height="900" alt="" decoding="async">
           </span>
@@ -949,12 +978,12 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
         <div class="dev-3d" id="dev3d">
         <i class="dev-e" style="--k:1" aria-hidden="true"></i><i class="dev-e" style="--k:2" aria-hidden="true"></i><i class="dev-e" style="--k:3" aria-hidden="true"></i><i class="dev-e dev-btn" style="--k:4" aria-hidden="true"></i><i class="dev-e dev-btn" style="--k:5" aria-hidden="true"></i><i class="dev-e dev-btn" style="--k:6" aria-hidden="true"></i><i class="dev-e" style="--k:7" aria-hidden="true"></i><i class="dev-e" style="--k:8" aria-hidden="true"></i><i class="dev-e" style="--k:9" aria-hidden="true"></i>
         <div class="dev-b"><div class="dev-z">
-          <a class="dev-s" id="dev-a" href="/samples/sharp-and-co/" style="--sb:rgb(4,6,10);--sf:#fff" aria-label="Open the live sample: Sharp &amp; Co. Barbers">
+          <a class="dev-s" id="dev-a" href="/samples/larkspur-kitchen/" style="--sb:rgb(40,43,42);--sf:#fff" aria-label="Open the live sample: Larkspur Kitchen">
             <span class="sbar" aria-hidden="true"><b>9:41</b><span class="sb-i"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 008 .4 10.4 10.4 0 00.8 3.3L2 4.6a8.6 8.6 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 008 4a6.7 6.7 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c.4 0 .8.2 1.1.4L8 11.2 6.9 9.8c.3-.2.7-.4 1.1-.4z"/></svg><span class="bat"><i></i></span></span></span>
             <span class="scr-w">
-          <img class="scr on" src="/assets/samples/phone/sharp-and-co.jpg" fetchpriority="high" width="780" height="1594" alt="Sample homepage we built for Sharp &amp; Co. Barbers, a fictional barbershop" decoding="async">
+          <img class="scr on" src="/assets/samples/phone/larkspur-kitchen.jpg" fetchpriority="high" width="780" height="1594" alt="Sample homepage we built for Larkspur Kitchen, a fictional restaurant" decoding="async">
+          <img class="scr" data-src="/assets/samples/phone/sharp-and-co.jpg" width="780" height="1594" alt="" decoding="async">
           <img class="scr" data-src="/assets/samples/phone/halcyon-nail-and-lash.jpg" width="780" height="1594" alt="" decoding="async">
-          <img class="scr" data-src="/assets/samples/phone/larkspur-kitchen.jpg" width="780" height="1594" alt="" decoding="async">
           <img class="scr" data-src="/assets/samples/phone/maple-and-main.jpg" width="780" height="1594" alt="" decoding="async">
           <img class="scr" data-src="/assets/samples/phone/northside-auto.jpg" width="780" height="1594" alt="" decoding="async">
             </span>
@@ -965,8 +994,8 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       </div>
       <div class="dev-cap">
         <span class="spin-hint" id="spin-hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M15.6 7.2A6.2 6.2 0 004.4 6.1M4.4 12.8a6.2 6.2 0 0011.2 1.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.2 3.4v2.9h2.9M15.8 16.6v-2.9h-2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drag the phone to tilt it</span></span>
-        <p class="dev-t" id="dev-t"><b>Sharp &amp; Co. Barbers</b><span>Barbershop · sample site</span></p>
-        <div class="dots" id="dots"><button type="button" class="dot on" aria-label="Show sample 1: Sharp &amp; Co. Barbers" aria-current="true"><i></i></button><button type="button" class="dot" aria-label="Show sample 2: Halcyon Nail &amp; Lash"><i></i></button><button type="button" class="dot" aria-label="Show sample 3: Larkspur Kitchen"><i></i></button><button type="button" class="dot" aria-label="Show sample 4: Maple &amp; Main Café"><i></i></button><button type="button" class="dot" aria-label="Show sample 5: Northside Auto Care"><i></i></button></div>
+        <p class="dev-t" id="dev-t"><b>Larkspur Kitchen</b><span>Restaurant · sample site</span></p>
+        <div class="dots" id="dots"><button type="button" class="dot on" aria-label="Show sample 1: Larkspur Kitchen" aria-current="true"><i></i></button><button type="button" class="dot" aria-label="Show sample 2: Sharp &amp; Co. Barbers"><i></i></button><button type="button" class="dot" aria-label="Show sample 3: Halcyon Nail &amp; Lash"><i></i></button><button type="button" class="dot" aria-label="Show sample 4: Maple &amp; Main Café"><i></i></button><button type="button" class="dot" aria-label="Show sample 5: Northside Auto Care"><i></i></button></div>
       </div>
     </div>
   <div class="hero-foot">
@@ -986,11 +1015,6 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
 </section>
 
 <section id="start" class="bg-mist"><div class="w sec start">
-  <ul class="big3 rv">
-    <li><b>Free draft</b> in 1 business day.</li>
-    <li><b>Pay nothing</b> unless you keep it.</li>
-    <li><b>Your domain</b> is always yours.</li>
-  </ul>
   <form class="qform rv d1" action="https://formsubmit.co/cornersiteco@gmail.com" method="POST" aria-label="Request your free homepage draft">
     <input type="hidden" name="_subject" value="New free-draft request (homepage hero) — Corner Site Co.">
     <input type="hidden" name="_template" value="table">
@@ -1017,71 +1041,24 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
   <div class="hd rv"><span class="kick">How it works</span><h2>From first look to live on your own domain, <span>usually within a week.</span></h2></div>
   <div class="hw" id="hw">
     <ol class="hw-steps" aria-label="Three steps">
-      <li class="hs on rv" data-s="0">
-        <button type="button" class="hs-n" aria-label="Show step 1 on the phone">1</button>
+      <li class="hs rv" data-s="0">
+        <span class="hs-n" aria-hidden="true">1</span>
         <span class="bc-n">Step 1</span><h3>We build your homepage</h3><p>Send us your Google listing or a few photos. Within 1 business day you get a link to your new homepage, to open on your phone. Free.</p><span class="hs-bar" aria-hidden="true"><i></i></span>
       </li>
       <li class="hs rv d1" data-s="1">
-        <button type="button" class="hs-n" aria-label="Show step 2 on the phone">2</button>
-        <span class="bc-n">Step 2</span><h3>You pick the changes</h3><p>Tell us what to adjust: wording, photos, colours. We write the words for you. Up to 2 rounds of changes are included.</p><span class="hs-bar" aria-hidden="true"><i></i></span>
+        <span class="hs-n" aria-hidden="true">2</span>
+        <span class="bc-n">Step 2</span><h3>You pick the changes</h3><p>Tell us what to adjust: wording, photos, colours. We write the words for you. Up to 2 rounds of changes are included, and you pay nothing until you approve.</p><span class="hs-bar" aria-hidden="true"><i></i></span>
       </li>
       <li class="hs rv d2" data-s="2">
-        <button type="button" class="hs-n" aria-label="Show step 3 on the phone">3</button>
-        <span class="bc-n">Step 3</span><h3>Live in days, not weeks</h3><p>Usually live 3 business days after you approve it (always within 7). We put it on your own domain, set up Google Search Console and Bing, connect your Google Business Profile, and hand you the keys.</p><span class="hs-bar" aria-hidden="true"><i></i></span>
+        <span class="hs-n" aria-hidden="true">3</span>
+        <span class="bc-n">Step 3</span><h3>Live in days, not weeks</h3><p>Usually live 3 business days after you approve it (always within 7), on your own domain, with Google Search Console, Bing and your Google Business Profile connected. Small fixes are free for 30 days.</p><span class="hs-bar" aria-hidden="true"><i></i></span>
       </li>
     </ol>
-    <div class="hw-v rv d1">
-      <div class="hw-glow" aria-hidden="true"></div>
-      <div class="ph3w" aria-hidden="true">
-        <div class="hw-floor"></div>
-        <div class="ph3" id="ph3"><div class="dev hw-dev"><div class="dev-b"><div class="dev-z">
-          <div class="tp" id="tp">
-            <span class="sbar"><b>9:41</b><span class="sb-i"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 008 .4 10.4 10.4 0 00.8 3.3L2 4.6a8.6 8.6 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 008 4a6.7 6.7 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c.4 0 .8.2 1.1.4L8 11.2 6.9 9.8c.3-.2.7-.4 1.1-.4z"/></svg><span class="bat"><i></i></span></span></span>
-            <div class="tp-h"><span class="tp-av"><svg viewBox="0 0 28 28"><path d="M4 24V4h20" fill="none" stroke="#0b1b2e" stroke-width="4"/><rect x="12" y="12" width="12" height="12" rx="1.5" fill="#F2A93B"/></svg></span><b>Corner Site Co.</b></div>
-            <div class="tp-th"><div class="tp-in" id="tp-in">
-              <div class="tm out in"><div class="tm-i"><div class="tb">Hi! Here&rsquo;s our Google listing.<span class="tl-g"><svg viewBox="0 0 20 20"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.800 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8" r="1.9" fill="currentColor"/></svg><span>Sharp &amp; Co. Barbers<small>Google Maps listing</small></span></span></div></div></div>
-              <div class="tm inc in"><div class="tm-i"><div class="tb">Thanks! We&rsquo;ll build your homepage first. Nothing to pay.</div></div></div>
-              <div class="tm mid in"><div class="tm-i"><div class="tb">Next business day</div></div></div>
-              <div class="tm inc in"><div class="tm-i"><div class="tb">Here&rsquo;s your homepage draft. Open it on your phone and tell us what you think.<span class="tl-card"><img src="/assets/samples/phone/sharp-and-co.jpg" width="780" height="1594" alt="" loading="lazy" decoding="async"><b>Sharp &amp; Co. Barbers</b><small>Homepage draft &middot; sample</small></span></div></div></div>
-            </div></div>
-            <div class="tp-c" id="tp-c"><span id="tp-ty"></span><i></i></div>
-            <div class="tp-sheet" id="tp-sheet"><div class="tp-bar"><span><svg viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="6.4" rx="1.6" fill="currentColor"/><path d="M2.8 5V3.6a2.200 2.200 0 014.400 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>cornersiteco.ca</span></div><div class="tp-view"><img id="tp-img" data-src="/assets/new-phone/sharp-and-co-scroll.jpg" width="585" height="3180" alt="" decoding="async"></div></div>
-          </div>
-        </div></div></div></div>
-      </div>
-      <div class="hw-note on" id="hw-note" aria-hidden="true"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 28 28"><path d="M4 24V4h20" fill="none" stroke="#0b1b2e" stroke-width="4"/><rect x="12" y="12" width="12" height="12" rx="1.5" fill="#F2A93B"/></svg></span><span><b>Your homepage draft is ready</b>Corner Site Co. &middot; now</span></div>
-      <div class="hw-live" id="hw-live" aria-hidden="true"><span class="n-ic"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M4.600 10.400l3.400 3.400 7.400-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>yourbusiness.ca</b>Live on your own domain</span></div>
-      <p class="hw-cap">A sample conversation, shortened. Sharp &amp; Co. Barbers is a fictional sample business.</p>
-    </div>
   </div>
-  <ol class="tl rv" aria-label="Timeline">
-    <li><b>You send your details</b>Your Google listing or a few photos.</li>
-    <li><b>Within 1 business day</b>Your free homepage draft, by email.</li>
-    <li><b>Up to 2 rounds</b>Changes to wording, photos and colours.</li>
-    <li><b>You approve</b>Payment is due only now, before it goes live.</li>
-    <li><b>Usually 3 business days</b>Live on your own domain, always within 7.</li>
-    <li><b>30 days after launch</b>Small fixes are free.</li>
-  </ol>
   <p class="tl-note rv">Timings pause while we're waiting on your content, answers or domain access.</p>
 </div></section>
 
-<section id="sketch" class="bg-mist"><div class="w sec play">
-  <div class="rv">
-    <div class="hd"><span class="kick">Try it</span><h2>Type your name. <span>Watch a first sketch appear.</span></h2>
-    <p class="sub">Every business gets its own look, not a template with the colours swapped. Pick a starting point and see your name in it.</p></div>
-    <div class="play-ui">
-      <label>Your business name<input type="text" id="sk-name" maxlength="40" autocomplete="off" placeholder="Your business name"></label>
-      <div class="seg" role="group" aria-label="Kind of business"><button type="button" data-k="poster" aria-pressed="true">Barber</button><button type="button" data-k="atelier" aria-pressed="false">Salon</button><button type="button" data-k="menu" aria-pressed="false">Café</button><button type="button" data-k="spec" aria-pressed="false">Trades</button></div>
-      <div class="ctas" style="margin-top:4px"><a class="btn primary" href="#start" id="sk-go">Build my real draft</a></div>
-      <p class="play-note">This is a quick sketch in your browser; nothing you type here is sent anywhere. Your real draft is written from your Google listing, your reviews and a short chat.</p>
-    </div>
-  </div>
-  <div class="play-v rv d1" aria-hidden="true">
-    <div class="dev sk-dev"><div class="dev-b"><div class="dev-z"><div class="sk-scr" id="sk-screen"></div></div></div></div>
-  </div>
-</div></section>
-
-<section id="samples" class="bg-white"><div class="sec">
+<section id="samples" class="bg-mist"><div class="sec">
   <div class="w"><div class="hd rv"><span class="kick">Samples</span><h2>See what we build. <span>Real, working sample sites.</span></h2><p class="sub">Open one on your phone: this is the quality your free draft starts at.</p></div></div>
   <div class="gal rv" id="gal" role="region" aria-label="Sample websites" tabindex="0">
     <a class="card" href="/samples/maple-and-main/">
@@ -1121,7 +1098,7 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
   </div>
 </div></section>
 
-<section id="speed" class="bg-mist"><div class="w sec">
+<section id="speed" class="bg-white"><div class="w sec">
   <div class="hd rv"><span class="kick">Speed, measured</span><h2>Fast on a real phone. <span>Checked by Google, not by us.</span></h2><p class="sub">We ran our Sharp &amp; Co. sample through Google&rsquo;s own PageSpeed test on November 27, 2026, on a mid-range phone over a slow 4G connection. Your site is built the same way.</p></div>
   <div class="ps">
     <div class="ps-rings rv"><div class="ring" style="--off:11.3"><svg viewBox="0 0 100 100" role="img" aria-label="Performance: 96 out of 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="val" cx="50" cy="50" r="45"/><text x="50" y="61" text-anchor="middle">96</text></svg><b>Performance</b></div><div class="ring" style="--off:11.3"><svg viewBox="0 0 100 100" role="img" aria-label="Accessibility: 96 out of 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="val" cx="50" cy="50" r="45"/><text x="50" y="61" text-anchor="middle">96</text></svg><b>Accessibility</b></div><div class="ring" style="--off:0.0"><svg viewBox="0 0 100 100" role="img" aria-label="Best practices: 100 out of 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="val" cx="50" cy="50" r="45"/><text x="50" y="61" text-anchor="middle">100</text></svg><b>Best practices</b></div></div>
@@ -1174,26 +1151,6 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       <div class="bc-v sm" aria-hidden="true"><div class="share"><svg class="qr" viewBox="-1 -1 23 23" aria-hidden="true"><path fill-rule="evenodd" fill="#0b1b2e" d="M0 0h7v7h-7zM1 1h5v5h-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1h5v5h-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15h5v5h-5zM2 16h3v3h-3zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM20 19h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1z"/></svg><div class="mk mk-prev"><span></span><b>Your Business</b><small>yourbusiness.ca</small></div></div></div>
       <div class="bc-t"><span class="bc-n">Sharing</span><h3>Ready for your counter and your texts</h3><p>A printable QR code that opens your site, for your counter, window or cards. And a preview image and title when your link is shared in texts or on Facebook.</p><p class="s">Hosting is included on both plans.</p></div>
     </article>
-  </div>
-</div></section>
-
-<section id="guarantee" class="bg-white"><div class="w sec">
-  <div class="gbox">
-    <div class="g-head rv">
-      <span class="kick">The See-It-First Guarantee</span>
-      <h2>You see it before you pay. <span>Or you don't pay.</span></h2>
-      <p>Most web designers ask for a deposit before you've seen anything. We do the work first. If your homepage isn't right for you, walk away and owe nothing.</p>
-    </div>
-    <div class="prom">
-      <h3 class="rv">Our promises</h3>
-      <ol>
-        <li class="rv">Your free homepage draft within 1 business day.</li>
-        <li class="rv d1">Nothing to pay unless you decide to keep it.</li>
-        <li class="rv d2">Live on your own domain within 7 days of your OK.</li>
-        <li class="rv d3">Small fixes free for 30 days after launch.</li>
-        <li class="rv d4">A reply to every message within 1 business day.</li>
-      </ol>
-    </div>
   </div>
 </div></section>
 
@@ -1251,25 +1208,6 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       <span class="xp"><b>Free</b> for associations</span>
       <span class="xgo">Become a partner</span>
     </a>
-  </div>
-</div></section>
-
-<section id="who" class="bg-white"><div class="w sec">
-  <div class="hd rv"><span class="kick">Who it's for</span><h2>Built for businesses like yours. <span>Owner-run, and found on Google Maps.</span></h2><p class="sub">Owner-run businesses that customers find on Google Maps, and that have no website yet, or only a Facebook page, a booking link or a site that's showing its age.</p></div>
-  <div class="mq rv" aria-hidden="true">
-    <div class="mq-t"><span>Barbers<i></i>Salons<i></i>Restaurants<i></i>Cafés<i></i>Auto repair<i></i>Detailing<i></i>Trades<i></i>Contractors<i></i></span><span>Barbers<i></i>Salons<i></i>Restaurants<i></i>Cafés<i></i>Auto repair<i></i>Detailing<i></i>Trades<i></i>Contractors<i></i></span></div>
-    <div class="mq-t r"><span>Bakeries<i></i>Grocers<i></i>Nail studios<i></i>Beauty studios<i></i>Clinics<i></i>Wellness<i></i>Shops<i></i>Repair services<i></i></span><span>Bakeries<i></i>Grocers<i></i>Nail studios<i></i>Beauty studios<i></i>Clinics<i></i>Wellness<i></i>Shops<i></i>Repair services<i></i></span></div>
-  </div>
-  <ul class="chips rv">
-    <li><a class="arrow" href="/websites-for-auto-repair/">Auto repair &amp; detailing</a></li><li><a class="arrow" href="/websites-for-trades/">Trades &amp; contractors</a></li><li><a class="arrow" href="/websites-for-barbers-and-salons/">Barbers &amp; salons</a></li><li><a class="arrow" href="/websites-for-restaurants-and-cafes/">Restaurants &amp; cafés</a></li><li>Bakeries &amp; grocers</li><li>Nail &amp; beauty studios</li><li>Clinics &amp; wellness</li><li>Shops &amp; repair services</li>
-  </ul>
-  <div class="redo rv">
-    <div>
-      <span class="kick">Already have a website?</span>
-      <h2>We'll redesign it, at the same prices.</h2>
-      <p>We rebuild your homepage from what's on your current site, and you compare old and new side by side on your phone before you decide.</p>
-    </div>
-    <a class="btn primary" href="#contact">Get a free redesign draft</a>
   </div>
 </div></section>
 
@@ -1490,7 +1428,7 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
 /* ---- hero: one phone and one desktop window, finished sample sites ---- */
 (function(){
   var a=$('#dev-a'),t=$('#dev-t'),dots=$$('#dots .dot'),scr=$$('#dev-a .scr'),wsc=$$('#win-s .wsc'),st=$('#st3');if(!a||!scr.length)return;
-  var S=[{"s":"sharp-and-co","n":"Sharp & Co. Barbers","k":"Barbershop","bg":"rgb(4,6,10)","fg":"#fff","w":"a fictional barbershop"},{"s":"halcyon-nail-and-lash","n":"Halcyon Nail & Lash","k":"Nail and lash studio","bg":"rgb(251,243,243)","fg":"#2a1a1e","w":"a fictional nail and lash studio"},{"s":"larkspur-kitchen","n":"Larkspur Kitchen","k":"Restaurant","bg":"rgb(40,43,42)","fg":"#fff","w":"a fictional restaurant"},{"s":"maple-and-main","n":"Maple & Main Café","k":"Café","bg":"rgb(44,31,28)","fg":"#fff","w":"a fictional café"},{"s":"northside-auto","n":"Northside Auto Care","k":"Auto repair","bg":"rgb(25,18,17)","fg":"#fff","w":"a fictional auto repair shop"}];
+  var S=[{"s":"larkspur-kitchen","n":"Larkspur Kitchen","k":"Restaurant","bg":"rgb(40,43,42)","fg":"#fff","w":"a fictional restaurant"},{"s":"sharp-and-co","n":"Sharp & Co. Barbers","k":"Barbershop","bg":"rgb(4,6,10)","fg":"#fff","w":"a fictional barbershop"},{"s":"halcyon-nail-and-lash","n":"Halcyon Nail & Lash","k":"Nail and lash studio","bg":"rgb(251,243,243)","fg":"#2a1a1e","w":"a fictional nail and lash studio"},{"s":"maple-and-main","n":"Maple & Main Café","k":"Café","bg":"rgb(44,31,28)","fg":"#fff","w":"a fictional café"},{"s":"northside-auto","n":"Northside Auto Care","k":"Auto repair","bg":"rgb(25,18,17)","fg":"#fff","w":"a fictional auto repair shop"}];
   var i=0,timer=0,vis=true,wide=function(){return innerWidth>=900};
   function load(k){var im=scr[k];if(im&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')}
     var wm=wsc[k];if(wm&&wide()&&wm.getAttribute('data-src')){wm.src=wm.getAttribute('data-src');wm.removeAttribute('data-src')}}
@@ -1578,79 +1516,6 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
     function req(){if(on&&!q)q=requestAnimationFrame(upd)}
     new IntersectionObserver(function(es){on=es[0].isIntersecting;req()},{rootMargin:'20% 0px'}).observe(mi);
     addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
-  })();
-
-  /* ---- sketch playground ---- */
-  (function(){
-    var scr=$('#sk-screen'),inp=$('#sk-name'),btns=$$('.seg button'),go=$('#sk-go');if(!scr||!inp)return;
-    var kind='poster';
-    function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-    var T={
-      poster:function(n){return '<div class="sk sk-poster"><div class="k">Barbershop · Your city</div><div class="sk-nm">'+n+'</div><p>Your services, in your words, on your street.</p><div class="sk-ph">Your photos</div><div class="sk-btn">Book your cut</div><div class="sk-btn o">Directions</div></div>'},
-      atelier:function(n){return '<div class="sk sk-atelier"><div class="k">Hair salon · Your city</div><div class="sk-nm">'+n+'</div><div class="arch"></div><p>Your best photo goes here, under your name.</p><div class="sk-btn">Book an appointment</div></div>'},
-      menu:function(n){return '<div class="sk sk-menu"><div class="card"><div class="k">Café · Your city</div><div class="sk-nm">'+n+'</div><p>What you make, and when you are open.</p><div class="rule"></div><div class="it">Your menu<small>With prices, if you like.</small></div><div class="it">Order ahead<small>A button for the app you use.</small></div><div class="sk-btn">Call</div></div></div>'},
-      spec:function(n){return '<div class="sk sk-spec"><div class="k">Trades / Your city</div><div class="sk-nm">'+n+'</div><p>What you fix, and where you work.</p><div class="row"><div class="sk-btn">Call</div><div class="sk-btn o">Directions</div></div><div class="sk-ph" style="margin:6cqw 7cqw">Your photos</div><dl><div><dt>Location</dt><dd>Your street</dd></div><div><dt>Hours</dt><dd>Your hours</dd></div><div><dt>Phone</dt><dd>Tap to call</dd></div></dl></div>'}
-    };
-    function draw(){var n=inp.value.trim()||'Your Business';scr.innerHTML=T[kind](esc(n));var el=scr.querySelector('.sk-nm'),L=Math.max.apply(null,n.split(/\s+/).map(function(x){return x.length}));var base={poster:19,atelier:15,menu:15,spec:14.5}[kind],per={poster:.72,atelier:.5,menu:.54,spec:.64}[kind],room={poster:84,atelier:84,menu:72,spec:86}[kind];el.style.fontSize=Math.min(base,room/(L*per)).toFixed(2)+'cqw'}
-    inp.addEventListener('input',draw);
-    btns.forEach(function(b){b.addEventListener('click',function(){kind=b.getAttribute('data-k');btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()})});
-    if(go)go.addEventListener('click',function(){var q=$('#q-business'),n=inp.value.trim();if(q&&n&&!q.value)q.value=n});
-    draw();
-  })();
-
-  /* ---- how it works: the phone plays our real process, in step with the three cards ---- */
-  (function(){
-    var hw=$('#hw'),th=$('#tp-in');if(!hw||!th)return;
-    var steps=$$('.hs',hw),note=$('#hw-note'),live=$('#hw-live'),sheet=$('#tp-sheet'),img=$('#tp-img'),view=$('.tp-view',sheet),ty=$('#tp-ty'),comp=$('#tp-c'),ph=$('#ph3');
-    var GL='<span class="tl-g"><svg viewBox="0 0 20 20"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.800 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8" r="1.9" fill="currentColor"/></svg><span>Sharp &amp; Co. Barbers<small>Google Maps listing</small></span></span>';
-    var PV='<span class="tl-card"><img src="/assets/samples/phone/sharp-and-co.jpg" width="780" height="1594" alt=""><b>Sharp &amp; Co. Barbers</b><small>Homepage draft · sample</small></span>';
-    var LV='<span class="tl-live">yourbusiness.ca<em>Live</em></span>';
-    var M1='Hi! Here’s our Google listing.',M2='Looks great! Can you swap the second photo?',M3='Perfect. Let’s go live.';
-    /* [seconds, what, value, extra] */
-    var E=[[0,'step',0],[.5,'type',M1,1.1],[1.8,'out',M1+GL],[2.6,'dots'],[3.7,'in','Thanks! We’ll build your homepage first. Nothing to pay.'],[4.9,'div','Next business day'],[5.4,'dots'],[6.4,'in','Here’s your homepage draft. Open it on your phone and tell us what you think.'+PV],[6.8,'note',1],
-      [9.4,'step',1],[9.5,'tap'],[9.9,'sheet',1],[9.9,'note',0],[10.7,'scroll',4.4],[15.5,'sheet',0],[16.2,'type',M2,1.3],[17.7,'out',M2],[18.4,'dots'],[19.5,'in','Done. Have another look.'],
-      [21.4,'step',2],[21.7,'type',M3,.9],[22.8,'out',M3],[23.5,'dots'],[24.7,'in','You’re live on your own domain.'+LV],[25,'live',1],[29,'end']];
-    var T0=[0,9.4,21.4,29],cur=0,idx=0,stp=0,typ=null,vis=false,raf=0,last=0,busy=false,et=0;
-    function need(){if(img&&img.getAttribute('data-src')){img.src=img.getAttribute('data-src');img.removeAttribute('data-src')}}
-    function dropDots(){var d=th.querySelector('.tm.dts');if(d)th.removeChild(d)}
-    function add(cls,html,inst){dropDots();var m=document.createElement('div');m.className='tm '+cls+(inst?' in':'');m.innerHTML='<div class="tm-i"><div class="tb">'+html+'</div></div>';th.appendChild(m);
-      while(th.children.length>7)th.removeChild(th.firstChild);
-      if(!inst)requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('in')})})}
-    function setStep(s){stp=s;steps.forEach(function(el,k){el.classList.toggle('on',k===s);el.classList.toggle('done',k<s);el.style.setProperty('--p',k<s?1:0)})}
-    function slide(sec,inst){var d=Math.max(0,img.offsetHeight-view.clientHeight);img.style.transition=inst||!sec?'none':'transform '+sec+'s cubic-bezier(.45,.05,.25,1)';img.style.transform='translate3d(0,'+(-d)+'px,0)'}
-    function apply(e,inst){var k=e[1],v=e[2];
-      if(k==='step')setStep(v);
-      else if(k==='type'){if(!inst)typ={s:v,a:e[0],d:e[3]}}
-      else if(k==='out'){typ=null;ty.textContent='';comp.classList.remove('ty');add('out',v,inst)}
-      else if(k==='in')add('inc',v,inst);
-      else if(k==='div')add('mid',v,inst);
-      else if(k==='dots'){if(!inst)add('inc dts','<span class="dots3"><i></i><i></i><i></i></span>')}
-      else if(k==='note')note.classList.toggle('on',!!v);
-      else if(k==='live')live.classList.toggle('on',!!v);
-      else if(k==='tap'){if(!inst){var c=th.querySelectorAll('.tl-card');c=c[c.length-1];if(c){c.classList.add('tap');setTimeout(function(){c.classList.remove('tap')},260)}}}
-      else if(k==='sheet'){need();if(!inst){sheet.classList.toggle('open',!!v);ph.classList.toggle('view',!!v)}if(v){img.style.transition='none';img.style.transform='none'}}
-      else if(k==='scroll'){if(!inst)slide(v)}
-      else if(k==='end'){busy=true;th.style.opacity=0;live.classList.remove('on');et=setTimeout(function(){busy=false;seek(0)},420)}
-    }
-    function reset(){th.innerHTML='';th.style.opacity=1;typ=null;ty.textContent='';comp.classList.remove('ty');note.classList.remove('on');live.classList.remove('on');sheet.classList.remove('open');ph.classList.remove('view')}
-    /* jump to a step: rebuild what came before it, instantly */
-    function seek(s,still){clearTimeout(et);busy=false;reset();var end=still?T0[s+1]:T0[s];idx=0;while(idx<E.length&&(E[idx][0]<end)){if(E[idx][1]!=='end')apply(E[idx],true);idx++}
-      if(still){setStep(s);steps[s].style.setProperty('--p',1);sheet.classList.remove('open')}
-      cur=end;last=0;kick()}
-    function frame(now){raf=0;if(!vis||document.hidden){last=0;return}
-      var dt=last?Math.min(.1,(now-last)/1000):0;last=now;
-      if(!busy){cur+=dt;
-        while(idx<E.length&&E[idx][0]<=cur){apply(E[idx],false);idx++;if(busy)break}
-        if(typ){var p=(cur-typ.a)/typ.d;p=p<0?0:p>1?1:p;ty.textContent=typ.s.slice(0,Math.round(p*typ.s.length));comp.classList.toggle('ty',p>0)}
-        var a=T0[stp],b=T0[stp+1];if(steps[stp])steps[stp].style.setProperty('--p',Math.min(1,(cur-a)/(b-a)).toFixed(3))}
-      raf=requestAnimationFrame(frame)}
-    function kick(){if(!rm&&!raf)raf=requestAnimationFrame(frame)}
-    steps.forEach(function(el,k){el.addEventListener('click',function(){if(rm)seek(k,true);else seek(k)})});
-    if(rm||!IO){seek(0,true);return}
-    reset();
-    new IntersectionObserver(function(es){if(es[0].isIntersecting)need()},{rootMargin:'90% 0px'}).observe(hw);
-    new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick()},{threshold:.25}).observe($('.hw-v',hw));
-    document.addEventListener('visibilitychange',kick);
   })();
 
   /* ---- Canada, live: Canada drawn in dots and seen from orbit; lines travel out of Ottawa to cities
