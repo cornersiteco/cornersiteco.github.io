@@ -639,8 +639,8 @@
     .js .rv{opacity:1;transform:none;transition:none}
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
-/* intro v2 (2026-11-28, owner: "even cooler"): night sky -> warp streaks -> the C. ignites -> dawn -> zoom through into the open-sky hero. NEVER remove (owner rule). */
-#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#071a3a;overflow:hidden;animation:introOut .6s ease 4.5s forwards}
+/* intro v2 (2026-11-28, owner: "even cooler"; 28% faster 2026-11-29, owner ask: timeline runs in 72% of the time, ~2.0s): night sky -> warp streaks -> the C. ignites -> dawn -> zoom through into the open-sky hero. NEVER remove (owner rule). */
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#071a3a;overflow:hidden;animation:introOut .43s ease 3.24s forwards}
 .no-intro #intro{display:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 .intro-mark{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0}
@@ -961,18 +961,18 @@ function ui(e){var a=sm((e-.12)/.75);mk.style.opacity=a;if(!rm){mk.style.transfo
  var p=cl((e-.7)/.45),os=p<1?(1.25*Math.sin(p*Math.PI*.85)/Math.sin(Math.PI*.85*.95)):1;dot.style.transform='scale('+(rm?(p>0?1:0):Math.min(1.3,os)).toFixed(3)+')';
  ln.style.transform='scaleX('+sm((e-.35)/1.3).toFixed(3)+')';
  var x=sm((e-2.05)/.65);el.style.opacity=(1-x).toFixed(3);if(!rm)el.style.transform='scale('+(1+.14*x).toFixed(3)+')'}
-function f(t){var e=(t-t0)/1000;if(e>2.75){el.remove();return}if(e>2.05)d.classList.remove('intro-on');ui(e);
+function f(t){var e=(t-t0)/720;if(e>2.75){el.remove();return}if(e>2.05)d.classList.remove('intro-on');ui(e);
  var k=Math.max(0,Math.min(1,(e-1.05)/0.85));k=k*k*(3-2*k);
  var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,mix(N0[0],D0[0],k));gr.addColorStop(.55,mix(N0[1],D0[1],k));gr.addColorStop(1,mix(N0[2],D0[2],k));g.fillStyle=gr;g.fillRect(0,0,W,H);
  var cx=W/2,cy=H/2,sg=g.createRadialGradient(cx,cy,0,cx,cy,M()*(.35+.6*k));sg.addColorStop(0,'rgba(255,212,150,'+(.18+.45*k)+')');sg.addColorStop(1,'rgba(255,212,150,0)');g.fillStyle=sg;g.fillRect(0,0,W,H);
  for(i=0;i<S.length;i++){var s=S[i],al=(1-k)*(.4+.4*Math.sin(e*3.2+s.p));if(al<=0)continue;g.fillStyle='rgba(255,255,255,'+al.toFixed(3)+')';g.beginPath();g.arc(s.x*W,s.y*H,s.r,0,6.2832);g.fill()}
  if(!rm){var sp=1+Math.pow(Math.min(e,1.6),2)*3.4,fade=1-Math.max(0,Math.min(1,(e-1.35)/0.6));g.lineCap='round';
-  for(i=0;i<N;i++){var p=P[i];p.r+=p.v*sp;if(p.r>M()*1.2)p.r=(0.02+Math.random()*0.1)*M();
+  for(i=0;i<N;i++){var p=P[i];p.r+=p.v*sp/.72;if(p.r>M()*1.2)p.r=(0.02+Math.random()*0.1)*M();
    var cs=Math.cos(p.a),sn=Math.sin(p.a),x=cx+cs*p.r,y=cy+sn*p.r,l=(5+p.r/M()*110)*dpr*Math.min(1,sp/2);
    g.strokeStyle=p.h?'rgba(255,196,110,'+(p.o*fade).toFixed(3)+')':'rgba(205,230,255,'+(p.o*fade).toFixed(3)+')';g.lineWidth=p.w;g.beginPath();g.moveTo(x,y);g.lineTo(x-cs*l,y-sn*l);g.stroke()}
   if(e>.72&&e<1.5){var q=(e-.72)/.78;g.strokeStyle='rgba(255,200,120,'+(.7*(1-q)).toFixed(3)+')';g.lineWidth=2.4*dpr;g.beginPath();g.arc(cx,cy,(18+q*M()*.9)*1,0,6.2832);g.stroke();g.strokeStyle='rgba(160,210,255,'+(.4*(1-q)).toFixed(3)+')';g.lineWidth=1.2*dpr;g.beginPath();g.arc(cx,cy,(10+q*M()*.6),0,6.2832);g.stroke()}}
  requestAnimationFrame(f)}requestAnimationFrame(f);
-setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
+setTimeout(function(){d.classList.remove('intro-on')},1548);})();</script>
 <header class="nav"><div class="w">
   <a class="logo" href="#top"><svg width="20" height="20" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24V4h20" fill="none" stroke="#0b1b2e" stroke-width="4"/><rect x="12" y="12" width="12" height="12" rx="1.5" fill="#F2A93B"/></svg>Corner Site Co.</a>
   <nav aria-label="Main"><a class="nl" href="#how">How it works</a><a class="nl" href="#samples">Samples</a><a class="nl" href="#compare">Compare</a><a class="nl" href="/website-cost/">What it costs</a><a class="nl" href="#pricing">Pricing</a><a class="nl" href="#faq">FAQ</a><a class="ntel" href="tel:+16139002378">(613) 900-2378</a><a class="btn primary" href="#contact">Get a free draft</a></nav>
@@ -1545,7 +1545,7 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
   p.addEventListener('dragstart',function(e){e.preventDefault()});
   /* one gentle tilt when it first comes into view, so people see it is a real object (never with Reduce Motion) */
   if(!rm&&IO){var seen=false,io=new IntersectionObserver(function(es){if(seen||!es[0].isIntersecting)return;seen=true;io.disconnect();
-    var it=$('#intro'),wait=it&&getComputedStyle(it).visibility!=='hidden'&&getComputedStyle(it).display!=='none'?5400:1300;
+    var it=$('#intro'),wait=it&&getComputedStyle(it).visibility!=='hidden'&&getComputedStyle(it).display!=='none'?3888:1300;
     setTimeout(function(){if(!used&&!drag){vy=-320;vx=70;go()}},wait)},{threshold:.6});io.observe(p)}
 })();
 
@@ -1742,7 +1742,7 @@ if(!r)return;document.querySelectorAll('form[action*="formsubmit"]').forEach(fun
   size();addEventListener('resize',function(){size();if(rm)draw()});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)kick()}).observe(cv)}else{vis=true;kick()}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
-  setTimeout(function(){cv.classList.add('on')},document.documentElement.classList.contains('intro-on')?2300:150);
+  setTimeout(function(){cv.classList.add('on')},document.documentElement.classList.contains('intro-on')?1656:150);
 })();
 </script>
 <script data-goatcounter="https://cornersiteco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
