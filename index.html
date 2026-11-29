@@ -934,7 +934,11 @@
   .hero.cine .ctas{justify-content:center}
   .hero.cine .ctas .more{min-height:48px;padding:0 20px;border-radius:999px;color:var(--ink);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 10px 24px -14px rgba(9,40,90,.5)}
   .hero.cine .ctas .more:hover{background:#fff;text-decoration:none}
-  .hero.cine .lead{text-shadow:0 1px 18px rgba(255,255,255,.7)}
+  .hero.cine .lead .nb{display:inline-block}
+  .hero.cine .lead{color:#0b1b2e;font-weight:500;text-shadow:0 0 1px rgba(255,255,255,.9),0 1px 10px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85)}
+  /* readability: soft light behind the hero words so the lead line never sits on the bright horizon (2026-11-29) */
+  .hero.cine .hero-copy{position:relative}
+  .hero.cine .hero-copy::before{content:"";position:absolute;inset:-4% -12% -6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(251,252,254,.62) 0%,rgba(251,252,254,.38) 55%,rgba(251,252,254,0) 100%)}
   .hero.cine .eyebrow{color:#0952bd}
   @media (min-width:901px){.hero.cine .stage{margin-top:clamp(24px,4vw,56px);width:min(860px,100%)}.hero.cine .st3{margin:0 auto}}
   .hero-foot{grid-column:1/-1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 var(--pad) clamp(40px,5vw,64px)}
@@ -987,7 +991,7 @@ setTimeout(function(){d.classList.remove('intro-on')},1548);})();</script>
     <div class="hero-copy">
       <a class="pill" href="#free"><b>New</b>Our first 3 clients get their website free <i>&rsaquo;</i></a>
       <h1><span class="a">Your new website, built first.</span> <span>See it, then pay.</span></h1>
-      <p class="lead">Built from your Google listing, on your phone in a day. You pay only if you love it.</p>
+      <p class="lead">Built from your Google listing, <span class="nb">on your phone in a day.</span> <span class="nb">You pay only if you love it.</span></p>
       <div class="ctas"><a class="btn primary" href="#start">See your free draft</a><a class="more" href="#compare">Compare your options</a></div>
     </div>
     <div class="stage" id="stage">
