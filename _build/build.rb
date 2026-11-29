@@ -594,7 +594,20 @@ class Ctx
     elsif !blank?(s['instagram']) then %(<a class="tl" href="https://www.instagram.com/#{e s['instagram']}/" target="_blank" rel="noopener">See what's fresh on Instagram</a>)
     else primary_link end
   end
-  def lede; s['h1'].to_s end
+  # Hero line under the name. When the h1 only repeats the trade and street already shown in the kicker
+  # (e.g. "Nail salon on 23 Ave NW, Edmonton."), layouts that do not print the sub line elsewhere show the
+  # specific sub line instead (2026-11-29: 21 of 151 drafts had the repeat on their first screen).
+  LEDE_STOP = %w[on in the and a of at de du la le].freeze
+  def lede_words(t) t.to_s.downcase.tr('’', "'").scan(/[a-z0-9]+/) - LEDE_STOP end
+  def lede
+    h = s['h1'].to_s
+    return h unless %w[poster gallery menu].include?(@art)
+    w = lede_words(h)
+    return h if w.empty? || !(w - lede_words("#{s['kicker']} #{s['name']} #{s['address']}")).empty?
+    t = sub_line.to_s.strip
+    t = t[/\A.*?[.!?](?=\s|\z)/] || t
+    (t.empty? || t.length > 150) ? h : t
+  end
   def food?; trade =~ FOOD_RE end
   def svc_title
     return 'In store' if trade =~ /grocery|butcher|market|variety|thrift|clothing|jewell/i
