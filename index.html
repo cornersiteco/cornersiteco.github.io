@@ -119,7 +119,7 @@
 
 /* the stage: one phone, finished sites */
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;justify-self:center;width:100%}
-.dev{position:relative;width:clamp(250px,21vw,300px);container-type:inline-size}
+.dev{position:relative;width:clamp(205px,17.5vw,250px);container-type:inline-size}
 .dev-glow{position:absolute;z-index:-1;left:-34%;right:-34%;top:6%;bottom:-4%;background:radial-gradient(50% 50% at 50% 52%,rgba(10,102,232,.24),rgba(53,195,238,.1) 48%,rgba(251,252,254,0) 72%);filter:blur(18px);pointer-events:none}
 .dev-b{position:relative;border-radius:17.4cqw;padding:1.05cqw;background:linear-gradient(145deg,#a3acba,#454d5c 15%,#1a1f29 48%,#2a313d 70%,#4f5867 85%,#aab3c1);box-shadow:0 0 0 .5px rgba(0,0,0,.7),inset 0 0 0 .5px rgba(255,255,255,.22),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
 .dev-b::before,.dev-b::after{content:"";position:absolute;width:.9cqw;border-radius:.6cqw;background:linear-gradient(90deg,#2a313d,#5b6473)}
@@ -526,6 +526,39 @@
   .js .rv.in{opacity:1;transform:none}
   .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
 
+
+  /* payments and books card (2026-11-29) */
+  .bc.s6{grid-column:1/-1}
+  .bc.pay{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .bc.pay .bc-v{height:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--hair);padding:28px}
+  .bc.pay .bc-t{justify-content:center;padding:30px 32px}
+  .pf{display:flex;align-items:center;width:100%;max-width:680px}
+  .pf-n{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:14px 14px 15px;box-shadow:0 0 0 1px rgba(11,27,46,.07),0 14px 28px -18px rgba(9,60,140,.45);transform:translateY(8px) scale(.98);transition:transform .8s var(--ease)}
+  .pf-n small{font-family:var(--mono);font-size:10.5px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pf-n b{font-size:14px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+  .pf-amt{font-size:22px;font-weight:650;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pf-btn{display:flex;align-items:center;justify-content:center;height:30px;border-radius:999px;background:var(--ocean);color:#fff;font-size:13px;font-weight:600;box-shadow:0 8px 16px -8px rgba(10,102,232,.7)}
+  .pf-ok,.pf-r{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .pf-r{justify-content:space-between;border-top:1px solid var(--hair);padding-top:5px}
+  .pf-ok .ck,.pf-r .ck{width:15px;height:15px;background-size:15px}
+  .pf-l{position:relative;flex:0 0 22px;height:2px;background:linear-gradient(90deg,rgba(10,102,232,.15),rgba(10,102,232,.45));border-radius:2px}
+  .pf-l em{position:absolute;top:50%;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ocean);box-shadow:0 0 0 4px rgba(10,102,232,.16);opacity:0}
+  .bc.in .pf-n{opacity:1;transform:none}
+  .bc.in .pf-2{transition-delay:.35s}.bc.in .pf-3{transition-delay:.7s}.bc.in .pf-4{transition-delay:1.05s}
+  .bc.pay .ck{transition-delay:1.4s}.bc.pay .pf-2 .ck{transition-delay:.9s}.bc.pay .pf-3 .ck{transition-delay:1.3s}.bc.pay .pf-r:nth-of-type(2) .ck{transition-delay:1.9s}.bc.pay .pf-r:nth-of-type(3) .ck{transition-delay:2.2s}
+  .bc.in .pf-l em{animation:pfDot 3.2s var(--ease) 1.6s infinite}
+  .bc.in .pf-l:nth-of-type(2) em{animation-delay:2.1s}.bc.in .pf-l:nth-of-type(3) em{animation-delay:2.6s}
+  @keyframes pfDot{0%{left:0;opacity:0}15%{opacity:1}45%{left:100%;opacity:1}55%,100%{left:100%;opacity:0}}
+  @media (max-width:1080px){.bc.pay{display:flex;flex-direction:column}.bc.pay .bc-v{border-right:0;border-bottom:1px solid var(--hair);min-height:0}}
+  @media (max-width:700px){
+    .bc.pay .bc-v{padding:16px}
+    .pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pf-l{display:none}
+    .pf-n{padding:11px 11px 12px;gap:5px}
+    .pf-amt{font-size:19px}
+    .bc.pay .bc-t{padding:20px 20px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){.pf-n{opacity:1;transform:none;transition:none}.bc.in .pf-l em{animation:none}}
   @media (max-width:1080px){
     nav a.nl{display:none}
     .prom ol{grid-template-columns:1fr 1fr;gap:0 24px}
@@ -634,7 +667,7 @@
   .wsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease}
   .wsc.on{opacity:1}
   .win-s::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%);pointer-events:none}
-  .st3 .dev{position:absolute;right:3%;bottom:0;width:39.5%;transform:rotateY(calc(-11deg + var(--mx)*2.4deg)) rotateX(calc(5deg + var(--my)*-2.4deg)) translateZ(70px);will-change:transform}
+  .st3 .dev{position:absolute;right:5%;bottom:0;width:33%;transform:rotateY(calc(-11deg + var(--mx)*2.4deg)) rotateX(calc(5deg + var(--my)*-2.4deg)) translateZ(70px);will-change:transform}
   .st3 .dev-b{box-shadow:0 0 0 .5px rgba(0,0,0,.7),1px 1px 0 #3a4150,2px 2px 0 #2c323d,3px 3px 0 #353c48,4px 4px 0 #4f5867,0 60px 90px -40px rgba(9,40,90,.6),0 34px 60px -34px rgba(11,27,46,.45)}
   .fl{position:absolute;z-index:3;display:flex;align-items:center;gap:11px;padding:11px 16px 11px 11px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 0 0 1px rgba(11,27,46,.06),0 1px 2px rgba(11,27,46,.06),0 22px 44px -18px rgba(9,60,140,.45);font-size:13px;line-height:1.3;color:var(--muted);white-space:nowrap;animation:bob 7s ease-in-out infinite alternate}
   .fl b{display:block;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.012em}
@@ -782,7 +815,7 @@
     .hero-g{grid-template-columns:1fr}
     .st3{width:auto;max-width:none;aspect-ratio:auto;perspective:none;display:grid;justify-items:center}
     .win,.fl{display:none}
-    .st3 .dev{position:relative;right:auto;bottom:auto;width:clamp(250px,21vw,300px);transform:perspective(1300px) rotateY(-9deg) rotateX(4deg) rotateZ(1deg);animation:devFloat 7s ease-in-out infinite}
+    .st3 .dev{position:relative;right:auto;bottom:auto;width:clamp(205px,17.5vw,250px);transform:perspective(1300px) rotateY(-9deg) rotateX(4deg) rotateZ(1deg);animation:devFloat 7s ease-in-out infinite}
     .st3 .dev-b{box-shadow:0 0 0 .5px rgba(0,0,0,.7),0 60px 90px -42px rgba(9,40,90,.55),0 34px 60px -34px rgba(11,27,46,.4)}
     .hw{grid-template-columns:1fr}
     .hw-v{order:-1;padding-bottom:8px}
@@ -953,7 +986,6 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
   <div class="w hero-g">
     <div class="hero-copy">
       <a class="pill" href="#free"><b>New</b>Our first 3 clients get their website free <i>&rsaquo;</i></a>
-      <p class="eyebrow">AI-ready websites for small businesses across Canada</p>
       <h1><span class="a">Your new website, built first.</span> <span>See it, then pay.</span></h1>
       <p class="lead">Built from your Google listing, on your phone in a day. You pay only if you love it.</p>
       <div class="ctas"><a class="btn primary" href="#start">See your free draft</a><a class="more" href="#compare">Compare your options</a></div>
@@ -1139,6 +1171,18 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       <div class="bc-v sm b" aria-hidden="true"><div class="mk3"><span><svg viewBox="0 0 20 20"><path d="M6.2 3.5l1.900 3.400-1.500 1.700a9.500 9.500 0 004.800 4.800l1.700-1.500 3.400 1.900-.6 2.400c-.2.700-.8 1.100-1.500 1A13.500 13.500 0 012.800 5.600c-.1-.7.3-1.300 1-1.500z" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg><b>Tap to call</b></span><span><svg viewBox="0 0 20 20"><path d="M10 18s6-5.200 6-10a6 6 0 10-12 0c0 4.800 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.600"/><circle cx="10" cy="8" r="1.800" fill="currentColor"/></svg><b>Map</b></span><span><svg viewBox="0 0 20 20"><rect x="2.500" y="4.500" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.600"/><path d="M3 6l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg><b>Contact form</b></span></div></div>
       <div class="bc-t"><span class="bc-n">Phones first</span><h3>Built for the phone in their hand</h3><p>Works on every phone, with a contact form, a map and tap-to-call, so the thing a customer came to do is one tap away.</p><p class="s">You review your own draft the same way: on your phone.</p></div>
     </article>
+    <article class="bc s6 pay rv" id="payments">
+      <div class="bc-v b" aria-hidden="true"><div class="pf">
+        <div class="pf-n pf-1"><small>yourbusiness.ca</small><b>Gift card</b><span class="pf-amt">$50.00</span><span class="pf-btn">Pay</span></div>
+        <i class="pf-l"><em></em></i>
+        <div class="pf-n pf-2"><small>Your own account</small><b>Square or Stripe</b><span class="pf-ok"><i class="ck"></i>Paid</span></div>
+        <i class="pf-l"><em></em></i>
+        <div class="pf-n pf-3"><small>Your bank</small><b>Payout</b><span class="pf-ok"><i class="ck"></i>Deposited</span></div>
+        <i class="pf-l"><em></em></i>
+        <div class="pf-n pf-4"><small>Your books</small><b>QuickBooks or Xero</b><span class="pf-r">Sale<i class="ck"></i></span><span class="pf-r">Fees<i class="ck"></i></span><span class="pf-r">Payout<i class="ck"></i></span></div>
+      </div></div>
+      <div class="bc-t"><span class="bc-n">Payments and books</span><h3>Get paid online, straight to your own account.</h3><p>Gift cards, deposits, orders or invoices: we add up to 3 pay buttons to your site that open your own Square or Stripe checkout. The money goes straight to your bank, never through us.</p><p>Use QuickBooks Online or Xero? Square and Stripe each connect to them with an official app, so sales and fees flow into your books. We point you to the right one.</p><p class="s">Included on both plans. The account is in your name, and card fees are paid to Square or Stripe at their published rates, not to us. We test a real payment with you before launch.</p></div>
+    </article>
     <article class="bc rv">
       <div class="bc-v sm" aria-hidden="true"><div class="apps"><span>Setmore</span><span>Fresha</span><span>Booksy</span><span>Square</span><span>Uber Eats</span><span>DoorDash</span><b>Book now</b></div></div>
       <div class="bc-t"><span class="bc-n">Bookings and orders</span><h3>Keep the app you already use</h3><p>Setmore, Fresha, Booksy, Square, Uber Eats, DoorDash or anything else: we add a clear button for it. Nothing changes for how you take bookings or orders.</p><p class="s">Online stores, custom booking systems and other larger features are quoted separately, in writing, before any work starts.</p></div>
@@ -1223,6 +1267,7 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
         <tr><th scope="row">What it costs</th><td class="us" data-l="Corner Site Co.">$20/month with $0 upfront, hosting included.<small>Or $490 once, and it's done. Plus your web address (about $20/year).</small></td><td data-l="Build it yourself">A plan fee every year for as long as the site is up, plus all your hours.</td><td data-l="Typical agency">Often $3,000 to $7,000+ to build, plus a monthly care plan.</td></tr>
         <tr><th scope="row">See it before you pay</th><td class="us" data-l="Corner Site Co.">Yes. Your homepage draft is free.</td><td data-l="Build it yourself">Only after you've built it yourself.</td><td data-l="Typical agency">Rarely: a deposit usually comes first.</td></tr>
         <tr><th scope="row">Getting found on Google</th><td class="us" data-l="Corner Site Co.">Search Console, Bing and your Google Business Profile, set up for you.</td><td data-l="Build it yourself">The settings are there. Finding and filling them in is up to you.</td><td data-l="Typical agency">Often an add-on.</td></tr>
+        <tr><th scope="row">Taking payments</th><td class="us" data-l="Corner Site Co.">Pay buttons for gift cards, deposits or orders on your own Square or Stripe account. Set up and tested for you.</td><td data-l="Build it yourself">You set up the payments and the bookkeeping links yourself.</td><td data-l="Typical agency">Often an add-on.</td></tr>
         <tr><th scope="row">Live in</th><td class="us" data-l="Corner Site Co.">Usually 3 business days after you approve.</td><td data-l="Build it yourself">Whenever you finish.</td><td data-l="Typical agency">Often several weeks.</td></tr>
         <tr><th scope="row">Changes later</th><td class="us" data-l="Corner Site Co.">Monthly plan: 2 small changes a month included. Pay once: $49 each.</td><td data-l="Build it yourself">You make them.</td><td data-l="Typical agency">Usually billed by the hour.</td></tr>
         <tr><th scope="row">Who owns it</th><td class="us" data-l="Corner Site Co.">You: the domain always, the site once it's paid.</td><td data-l="Build it yourself">Your site can't easily move off the builder.</td><td data-l="Typical agency">Varies by contract.</td></tr>
@@ -1263,6 +1308,7 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
       <li>Works on every phone</li>
       <li>Contact form, map and tap-to-call</li>
       <li>A button for your booking or ordering app</li>
+      <li>Up to 3 pay buttons for your own Square or Stripe account</li>
       <li>Search Console, Bing and your Google profile set up</li>
       <li>Ready for AI search: structured data and an AI summary file</li>
       <li>A printable QR code for your counter or cards</li>
@@ -1308,6 +1354,7 @@ setTimeout(function(){d.classList.remove('intro-on')},2150);})();</script>
     <details><summary><h3>Which option should I pick?</h3></summary><p>Pay monthly ($20, nothing upfront) if you want the lowest start and us looking after your changes. Pay once ($490) if you want to own it outright with no monthly bill. The monthly plan has no minimum: cancel any time. Either way, add your web address (about $20/year).</p></details>
     <details><summary><h3>Do you work outside Ottawa?</h3></summary><p>Yes. We're based in Ottawa and work with businesses across English-speaking Canada. Everything happens by email or text, and you review your draft on your phone.</p></details>
     <details><summary><h3>Can you link the booking or ordering app I already use?</h3></summary><p>Yes. Setmore, Fresha, Booksy, Square, Uber Eats, DoorDash or anything else: we add a clear button for it. Nothing changes for how you take bookings or orders.</p></details>
+    <details><summary><h3>Can customers pay me through my website?</h3></summary><p>Yes, included on both plans. We add up to 3 pay buttons (for gift cards, deposits, orders or invoices) that open your own Square or Stripe checkout, in your name. The money goes straight to your bank account: we never see card details or touch your money. Card fees are Square&rsquo;s or Stripe&rsquo;s own published rates, paid to them. Use QuickBooks Online or Xero? Square and Stripe each connect to them with an official app, and we point you to the right one.</p></details>
     <details><summary><h3>How fast can I be live?</h3></summary><p>Your homepage draft comes within 1 business day. Once you approve the finished site, we usually have it live within 3 business days, and always within 7, as soon as your web address is set up.</p></details>
     <details><summary><h3>Who writes the words?</h3></summary><p>We do, from your Google listing, your reviews and a short chat. You approve everything before it goes live.</p></details>
     <details><summary><h3>What's the extra $20 a year?</h3></summary><p>That's your web address, like yourbusiness.ca. It's yours, and it renews once a year. Don't worry about setting it up: we walk you through it in a few minutes.</p></details>
@@ -1467,7 +1514,7 @@ if(bar){bar.classList.add('off');var bo=new IntersectionObserver(function(es){es
      touch event (never waiting on an animation frame), with a soft tanh limit like a real object resisting. On release the
      finger's flick speed hands over to a spring (response ~0.5 s, light bounce), timed in real seconds so it feels the same
      on 60 and 120 Hz screens. The frame loop restarts itself if a frame is ever dropped. */
-  var ry=0,rx=0,vy=0,vx=0,sc=1,vs=0,oy=0,ox=0,held=false,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,raf=0,tick=0,last=0,used=false,hist=[],MY=38,MX=22,K=158,Z=.72;
+  var ry=0,rx=0,vy=0,vx=0,sc=1,vs=0,oy=0,ox=0,held=false,drag=false,cap=false,touch=false,moved=0,lx=0,ly=0,raf=0,tick=0,last=0,used=false,hist=[],MY=60,MX=32,K=158,Z=.72;
   function tanh(x){var e=Math.exp(2*x);return (e-1)/(e+1)}
   function atanh(x){x=Math.max(-.96,Math.min(.96,x));return .5*Math.log((1+x)/(1-x))}
   function put(){var r=ry*Math.PI/180;p.style.setProperty('--ry',ry.toFixed(2)+'deg');p.style.setProperty('--rx',rx.toFixed(2)+'deg');p.style.setProperty('--sc',sc.toFixed(4));

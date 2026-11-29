@@ -9,6 +9,9 @@
   restaurants and cafés, trades and contractors, retail and more
 - A free homepage draft before any payment
 - Google Business Profile fix-up and ongoing care
+- Online payments on both plans: up to 3 pay buttons (gift cards, deposits,
+  orders) that open the business's own Square or Stripe checkout. The money
+  goes straight to the business; we never handle it.
 
 ## Prices (CAD)
 - Pay once: $490, plus your web address (about $20/year). Hosting included,
