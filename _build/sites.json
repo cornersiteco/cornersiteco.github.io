@@ -703,7 +703,18 @@
       "1503951914875-452162b0f3f1",
       "1621605815971-fbc98d665033",
       "1517832606299-7ae9b720a186"
-    ]
+    ],
+    "pay": {
+      "via": "Square",
+      "items": [
+        {
+          "k": "Gift cards",
+          "t": "Give a fresh cut",
+          "d": "Cut, beard or the full works. Any amount, sent by email.",
+          "l": "Buy a gift card"
+        }
+      ]
+    }
   },
   {
     "slug": "maple-and-main",
@@ -10136,7 +10147,24 @@
       "1589710751893-f9a6770ad71b",
       "1619607146034-5a05296c8f9a",
       "1607779097040-26e80aa78e66"
-    ]
+    ],
+    "pay": {
+      "via": "Square",
+      "items": [
+        {
+          "k": "Gift cards",
+          "t": "Treat someone to Halcyon",
+          "d": "Any amount, emailed straight to them or to you to print.",
+          "l": "Buy a gift card"
+        },
+        {
+          "k": "Lash sets",
+          "t": "Secure a full set",
+          "d": "A $20 deposit holds your appointment and comes off your service.",
+          "l": "Pay the deposit"
+        }
+      ]
+    }
   },
   {
     "slug": "brightwire-electric",
@@ -10364,7 +10392,24 @@
       "1552960226-639240203497",
       "1712746784068-703c0c915611",
       "1576842546422-60562b9242ae"
-    ]
+    ],
+    "pay": {
+      "via": "Square",
+      "items": [
+        {
+          "k": "Gift cards",
+          "t": "Give dinner at Larkspur",
+          "d": "Any amount from $25, sent by email in seconds. Perfect for the holidays.",
+          "l": "Buy a gift card"
+        },
+        {
+          "k": "Group dinners",
+          "t": "Hold a table for 8 or more",
+          "d": "A $50 deposit holds your date and comes off the bill on the night.",
+          "l": "Pay the deposit"
+        }
+      ]
+    }
   },
   {
     "slug": "la-crystal-nail-spa-ottawa",

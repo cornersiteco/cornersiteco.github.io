@@ -181,6 +181,9 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);add
 var sv=setInterval(function(){if(rvs.length)onS();else clearInterval(sv)},600);
 }catch(e){[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.remove('rv')})}})();
 </script>
+<% unless c.pay_items.empty? -%>
+<script>(function(){var t=document.querySelector('.pay-t');[].forEach.call(document.querySelectorAll('[data-paydemo]'),function(b){b.addEventListener('click',function(ev){ev.preventDefault();if(!t)return;t.textContent='This is a sample site, so nothing is charged. On a real site, this button opens the business\u2019s own '+b.getAttribute('data-paydemo')+' checkout, and the money goes straight to them.';t.hidden=false})})})();</script>
+<% end -%>
 <% unless s['final'] -%>
 <script data-goatcounter="https://cornersiteco.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <% end -%>

@@ -361,3 +361,20 @@ body .sig .act-p:hover{background:var(--accent);border-color:var(--accent);color
 .foot-c{flex:1 1 100%;font-size:12.5px;opacity:.9}
 .mbar.is-end{transform:translateY(140%);opacity:0}
 .cine.nop{min-height:min(64svh,540px)}
+
+/* pay online (2026-11-29): buttons open the business's own Square or Stripe checkout */
+.paysec .pay-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;margin-bottom:clamp(20px,3vw,30px)}
+.paysec .pay-h h2{margin:0}
+.pay-n{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:14.5px}
+.pay-n svg{width:15px;height:15px;flex:none}
+.pay-g{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pay-c{display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;border-radius:var(--r,16px);background:var(--card,var(--paper));border:1px solid var(--hair,var(--line));box-shadow:var(--sh1)}
+.pay-k{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--at,var(--accent))}
+.pay-c h3{margin:0;font-size:21px;line-height:1.2;color:var(--ink)}
+.pay-c p{margin:0 0 12px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.pay-b{margin-top:auto;align-self:flex-start;min-height:46px;padding:0 20px;font-size:15.5px}
+.pay-b svg{width:15px;height:15px;transition:transform .25s var(--ease,ease)}
+.pay-b:hover svg{transform:translateX(3px)}
+.pay-t{margin:14px 0 0;padding:13px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14.5px;line-height:1.45}
+@media (max-width:599px){.pay-b{align-self:stretch}}
+.pay-g.k1{max-width:600px}

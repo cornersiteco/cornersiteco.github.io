@@ -659,6 +659,21 @@ class Ctx
   def short_label(x)
     x[:k] == 'book' ? (s['book_label'] ? s['book_label'].split.first : 'Book') : (x[:k] == 'phone' ? 'Call' : (x[:k] == 'mail' ? 'Email' : 'Directions'))
   end
+  # Payments (2026-11-29): up to 3 pay buttons that open the business's OWN Square or Stripe checkout.
+  # Real drafts get this only with a real checkout URL the business already has; samples get a demo that charges nothing.
+  def pay_items; s['pay'].is_a?(Hash) ? Array(s['pay']['items']).first(3) : [] end
+  def pay_html
+    it = pay_items
+    return '' if it.empty?
+    via = e(s['pay']['via'] || 'Square')
+    lock = %(<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 015 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>)
+    arrow = %(<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>)
+    cards = it.map do |x|
+      at = s['sample'] ? %( href="#pay" data-paydemo="#{via}") : %( href="#{e x['url']}" target="_blank" rel="noopener")
+      %(<li class="pay-c"><span class="pay-k">#{e x['k']}</span><h3>#{e x['t']}</h3><p>#{e x['d']}</p><a class="act act-p pay-b"#{at}>#{e x['l']}#{arrow}</a></li>)
+    end.join
+    %(<section id="pay" class="sec paysec"><div class="w"><div class="pay-h"><h2>Pay online</h2><p class="pay-n">#{lock}Secure checkout by #{via}. Payments go straight to #{e s['name']}.</p></div><ul class="pay-g k#{it.size}">#{cards}</ul><p class="pay-t" role="status" hidden></p></div></section>\n)
+  end
   def get_binding; binding end
 end
 
@@ -676,6 +691,7 @@ SITES.each do |s|
   tpl, css = LAY[c.art]
   t = c.pal; book = c.book; founding = c.founding
   body_html = tpl.result(c.get_binding)
+  body_html = body_html.sub(/<section[^>]*id="visit"/) { |m| c.pay_html + m } unless c.pay_items.empty?
   page_css = minify(BASE_CSS + css)
   out = File.join(ROOT, 'out', s['dir'], s['slug']); FileUtils.mkdir_p(out)
   File.write(File.join(out, 'index.html'), SHELL.result(binding))
