@@ -10648,5 +10648,141 @@
       "1521590832167-7bcbfaa6381f",
       "1585747860715-2ba37e788b70"
     ]
+  },
+  {
+    "slug": "microvisions-computers-hamilton",
+    "dir": "drafts",
+    "name": "MicroVisions Computers",
+    "theme": "electric",
+    "kicker": "Computer repair · Barton St E, Hamilton",
+    "h1": "Computer repair on Barton Street East since 1994.",
+    "h1_proof": false,
+    "sub": "PC and laptop repair at 616 Barton St E in Hamilton. Appointments preferred, and the phone is answered any time.",
+    "phone": "(905) 296-3611",
+    "tel": "+19052963611",
+    "address": "616 Barton St E, Hamilton, ON L8L 2Z9",
+    "cta": "call",
+    "cta_label": "Call the shop",
+    "hours": "By appointment preferred · Phone answered 24/7 · Shop hours to confirm",
+    "proof": "Established 1994",
+    "services": [
+      [
+        "PC & laptop repair",
+        "Desktops and laptops. Services and prices to confirm.",
+        "bolt"
+      ],
+      [
+        "By appointment",
+        "Appointments are preferred. Call ahead to book a time.",
+        "clock"
+      ],
+      [
+        "Help by phone",
+        "Call any time, day or night: (905) 296-3611.",
+        "phone"
+      ]
+    ],
+    "about_h": "Fixing Hamilton's computers since 1994.",
+    "about": "MicroVisions Computers has been repairing PCs since 1994, with more than 30 years in business. Find the shop at 616 Barton St E in Hamilton. Appointments are preferred and the phone is answered around the clock. Services and prices to confirm.",
+    "photos": [
+      "1788025487883-c59e1f8edcaa",
+      "1591238372338-22d30c883a86",
+      "1721332154191-ba5f1534266e",
+      "1785947058973-43d5e9c64ef7"
+    ]
+  },
+  {
+    "slug": "hairloft-bowmanville",
+    "dir": "drafts",
+    "name": "Hairloft",
+    "theme": "salon",
+    "layout": "editorial",
+    "kicker": "Hair salon · King St W, Bowmanville",
+    "h1": "A downtown Bowmanville hair salon since 2000.",
+    "h1_proof": true,
+    "sub": "Cuts, colour and styling at 44 King St W. Rated 4.5 on Google by 46 customers.",
+    "phone": "(905) 623-6300",
+    "tel": "+19056236300",
+    "address": "44 King St W, Bowmanville, ON L1C 1R3",
+    "rating": "4.5",
+    "reviews": 46,
+    "cta": "call",
+    "cta_label": "Call to book",
+    "hours": "Tue–Wed 10 am – 5 pm · Thu 10 am – 6 pm · Fri 9 am – 5 pm · Sat 9 am – 3 pm · Closed Sun & Mon",
+    "services": [
+      [
+        "Cuts & styling",
+        "Details and prices to confirm.",
+        "scissors"
+      ],
+      [
+        "Colour & highlights",
+        "Details and prices to confirm.",
+        "sparkle"
+      ],
+      [
+        "Hair care products",
+        "Quality products, used and sold in the salon.",
+        "bag"
+      ]
+    ],
+    "about_h": "In downtown Bowmanville since 2000.",
+    "about": "Hairloft was established in 2000 and is rated 4.5 on Google by 46 customers. Reviews mention walk-ins being welcomed and stylists who listen. Find the salon at 44 King St W in downtown Bowmanville.",
+    "photos": [
+      "1521590832167-7bcbfaa6381f",
+      "1560066984-138dadb4c035",
+      "1634449571010-02389ed0f9b0",
+      "1585747860715-2ba37e788b70"
+    ]
+  },
+  {
+    "slug": "neon-cult-hair-hamilton",
+    "dir": "drafts",
+    "name": "Neon Cult Hair",
+    "theme": "salon",
+    "layout": "bold",
+    "kicker": "Hair salon · Barton St E, Hamilton",
+    "h1": "Bold, vibrant, unapologetic hair on Barton Street.",
+    "h1_proof": true,
+    "sub": "Vivid colours, extensions, transformations and alternative styles at 355 Barton St E. Rated 4.7 on Google by 50 customers.",
+    "phone": "(365) 833-7700",
+    "tel": "+13658337700",
+    "address": "355 Barton St E, Hamilton, ON L8L 2X8",
+    "rating": "4.7",
+    "reviews": 50,
+    "cta": "call",
+    "cta_label": "Call or book online",
+    "hours": "Tue–Thu 9:30 am – 8 pm · Fri 9:30 am – 6 pm · Sat 9 am – 3 pm · Closed Sun & Mon",
+    "services": [
+      [
+        "Vivid colours",
+        "Details and prices to confirm.",
+        "sparkle"
+      ],
+      [
+        "Extensions",
+        "Details and prices to confirm.",
+        "comb"
+      ],
+      [
+        "Transformations",
+        "Details and prices to confirm.",
+        "star"
+      ],
+      [
+        "Alternative styles",
+        "Details and prices to confirm.",
+        "scissors"
+      ]
+    ],
+    "about_h": "4.7 stars from 50 customers.",
+    "about": "Neon Cult Hair (formerly Maison Noir) creates bold, vibrant, unapologetic hair: vivid colours, extensions, transformations and alternative styles. Rated 4.7 on Google by 50 customers, with reviews that mention a warm welcome and a sharp eye for colour. Find the studio at 355 Barton St E in Hamilton.",
+    "photos": [
+      "1785456411888-c2e842552820",
+      "1761839256791-6a93f89fb8b0",
+      "1785456283212-338f5bc44d50",
+      "1695527081848-1e46c06e6458"
+    ],
+    "book_url": "https://home.shortcutssoftware.com/maisonnoirsalon"
   }
 ]
