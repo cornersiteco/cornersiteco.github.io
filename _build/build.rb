@@ -652,9 +652,11 @@ class Ctx
       ''
     end
   end
-  # the proof moment: the Google rating, large, with its stars and review count (nothing when there is no rating)
+  # the proof moment: the Google rating, large, with its stars and review count (nothing when there is no rating).
+  # 2026-11-30 weekly critique (IMPROVE #63): only when it is a strength (4.5+). A giant 4.0-4.4 tells the owner and
+  # their customers the weak point first; the hero badge still states the rating plainly.
   def score_html
-    return '' unless rating?
+    return '' unless rating? && s['rating'].to_s.to_f >= 4.5
     %(<a class="score" href="#{maps}" target="_blank" rel="noopener"><span class="big">#{e s['rating']}</span><span class="sc-t"><span class="stars" aria-hidden="true">#{stars(s['rating'])}</span><span>#{e s['reviews']} Google reviews</span></span></a>)
   end
   # v4 (presentation only): the hours as a card. A header with the live open/closed line, a "today" bar the inline
