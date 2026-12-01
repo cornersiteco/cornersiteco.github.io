@@ -10784,5 +10784,357 @@
       "1695527081848-1e46c06e6458"
     ],
     "book_url": "https://home.shortcutssoftware.com/maisonnoirsalon"
+  },
+  {
+    "slug": "sohne-munde-barber-shop-dartmouth",
+    "dir": "drafts",
+    "name": "Sohne Munde The Barber Shop",
+    "theme": "barber",
+    "layout": "split",
+    "kicker": "Barbershop · Portland St, Dartmouth",
+    "h1": "Clean fades and sharp line work on Portland Street.",
+    "h1_proof": true,
+    "sub": "Skin fades, haircuts, beard trims and hot towel shaves at 163 Portland St, open seven days a week. Rated 4.9 on Google by 441 customers.",
+    "phone": "(782) 899-1305",
+    "tel": "+17828991305",
+    "email": "smthebarbershop305@gmail.com",
+    "address": "163 Portland St, Dartmouth, NS B2Y 1J2",
+    "rating": "4.9",
+    "reviews": 441,
+    "cta": "call",
+    "cta_label": "Call or book online",
+    "hours": "Mon 10 am – 8 pm · Tue 11 am – 5 pm · Wed–Sun 10 am – 8 pm",
+    "services": [
+      [
+        "Skin fades",
+        "Clean fades with sharp line work.",
+        "razor"
+      ],
+      [
+        "Haircuts",
+        "Men's, seniors', students' and kids' cuts.",
+        "scissors"
+      ],
+      [
+        "Beard trims & lineups",
+        "Trims, lineups and scissor cuts.",
+        "comb"
+      ],
+      [
+        "Hot towel shaves",
+        "A hot towel shave or a clean shave.",
+        "flame"
+      ]
+    ],
+    "about_h": "4.9 stars from 441 customers.",
+    "about": "Sohne Munde The Barber Shop is rated 4.9 on Google by 441 customers. Reviews mention clean fades, sharp line work, attention to detail, friendly service and reasonable prices. Find the shop at 163 Portland St in Dartmouth.",
+    "photos": [
+      "1585747860715-2ba37e788b70",
+      "1599351431202-1e0f0137899a",
+      "1621605815971-fbc98d665033",
+      "1503951914875-452162b0f3f1"
+    ],
+    "book_url": "https://smthebarbershop.square.site/",
+    "menu": [
+      {
+        "title": "Haircuts",
+        "items": [
+          [
+            "Men's haircut",
+            "30 min",
+            "$27"
+          ],
+          [
+            "Men's skin fade",
+            "30 min",
+            "$30"
+          ],
+          [
+            "Haircut and beard",
+            "1 hr",
+            "$44.99"
+          ],
+          [
+            "Senior haircut",
+            "25 min",
+            "$25"
+          ],
+          [
+            "Kids' haircut",
+            "Age 9+",
+            "$25"
+          ],
+          [
+            "Student skin fade",
+            "30 min",
+            "$27"
+          ],
+          [
+            "Head shave",
+            "30 min",
+            "$37"
+          ]
+        ]
+      },
+      {
+        "title": "Beards and shaves",
+        "items": [
+          [
+            "Beard trim",
+            "30 min",
+            "$20"
+          ],
+          [
+            "Beard lineup",
+            "10 min",
+            "$11"
+          ],
+          [
+            "Beard scissor cut",
+            "30 min",
+            "$25"
+          ],
+          [
+            "Hot towel shave",
+            "35 min",
+            "$35"
+          ],
+          [
+            "Clean shave",
+            "25 min",
+            "$31"
+          ]
+        ]
+      }
+    ],
+    "menu_note": "Prices from your Square booking page, December 2026. We will confirm every one with you."
+  },
+  {
+    "slug": "hair-by-emma-obrien-halifax",
+    "dir": "drafts",
+    "name": "Hair By Emma O'Brien",
+    "theme": "barber",
+    "layout": "editorial",
+    "kicker": "Barber studio · Washmill Lake Dr, Halifax",
+    "h1": "Clean fades and straight-razor finishes, near Bayers Lake.",
+    "h1_proof": true,
+    "sub": "Haircuts, beard trims and straight-razor line ups with Emma, at Tru Salon Suites, 650 Washmill Lake Dr. Rated 5.0 on Google by 62 clients.",
+    "phone": "(902) 237-4220",
+    "tel": "+19022374220",
+    "email": "hairbyemmaobrien@gmail.com",
+    "address": "650 Washmill Lake Dr, Suite 107, Halifax, NS B3S 0H8",
+    "rating": "5.0",
+    "reviews": 62,
+    "cta": "call",
+    "cta_label": "Call or book online",
+    "hours": "Wed–Thu 1 – 8 pm · Fri 9 am – 7 pm · Sat 9 am – 5 pm · Closed Sun–Tue",
+    "services": [
+      [
+        "Haircuts",
+        "From a quick buzz cut to the Supreme Cut with a hot-towel neck shave.",
+        "scissors"
+      ],
+      [
+        "Beard trims",
+        "Short or long, with a straight razor line up if you like.",
+        "razor"
+      ],
+      [
+        "Full face shave",
+        "A straight-razor shave, start to finish.",
+        "flame"
+      ],
+      [
+        "First haircuts",
+        "A gentle first cut for little ones.",
+        "star"
+      ]
+    ],
+    "about_h": "A perfect 5.0 from 62 clients.",
+    "about": "Hair By Emma O'Brien is rated 5.0 on Google by 62 clients. Reviewers mention clean fades, smooth razor work, attention to detail and a welcoming chair that is good with kids. Emma is the owner and a master barber; find her inside Tru Salon Suites at 650 Washmill Lake Dr in Halifax.",
+    "photos": [
+      "1599351431202-1e0f0137899a",
+      "1621605815971-fbc98d665033",
+      "1503951914875-452162b0f3f1",
+      "1517832606299-7ae9b720a186"
+    ],
+    "book_url": "https://hair-by-emma-obrien.square.site/",
+    "menu": [
+      {
+        "title": "Haircuts",
+        "items": [
+          [
+            "The Hybrid Cut",
+            "45 min",
+            "$55"
+          ],
+          [
+            "The Supreme Cut",
+            "35 min",
+            "$45"
+          ],
+          [
+            "The Essential Cut",
+            "30 min",
+            "$42"
+          ],
+          [
+            "The Express Cut",
+            "25 min",
+            "$37"
+          ],
+          [
+            "The Buzz Cut",
+            "20 min",
+            "$26"
+          ],
+          [
+            "The First Haircut",
+            "20 min",
+            "$31"
+          ]
+        ]
+      },
+      {
+        "title": "Beards and shaves",
+        "items": [
+          [
+            "Beard trim, short",
+            "10 min",
+            "$17"
+          ],
+          [
+            "Beard trim, long",
+            "15 min",
+            "$26"
+          ],
+          [
+            "Straight razor line up",
+            "25 min",
+            "$35"
+          ],
+          [
+            "Full face shave",
+            "45 min",
+            "$65"
+          ]
+        ]
+      }
+    ],
+    "menu_note": "Prices from your Square booking page, December 2026. We will confirm every one with you."
+  },
+  {
+    "slug": "the-skin-lodge-spa-saskatoon",
+    "dir": "drafts",
+    "name": "The Skin Lodge Spa",
+    "theme": "clinic",
+    "layout": "split",
+    "kicker": "Skin care & spa · 20th St W, Saskatoon",
+    "h1": "Skin treatments in a calm space on 20th Street.",
+    "h1_proof": true,
+    "sub": "Hydrafacials, custom facials, spray tans, lash and brow tints and waxing at 102 20th St W. Rated 5.0 on Google by 42 clients.",
+    "phone": "(306) 514-7822",
+    "tel": "+13065147822",
+    "email": "teliathiemann@theskinlodge.com",
+    "address": "102 20th St W, Saskatoon, SK S7M 0W6",
+    "rating": "5.0",
+    "reviews": 42,
+    "cta": "call",
+    "cta_label": "Call or book online",
+    "hours": "By appointment. Book online.",
+    "services": [
+      [
+        "Hydrafacials",
+        "Signature and Deluxe Hydrafacials.",
+        "drop"
+      ],
+      [
+        "Custom facials",
+        "Om Organics and Dermalogica treatments.",
+        "leaf"
+      ],
+      [
+        "Spray tans",
+        "Custom NUDA spray tans.",
+        "sparkle"
+      ],
+      [
+        "Lashes, brows & waxing",
+        "Tints, lash lifts and waxing.",
+        "eye"
+      ]
+    ],
+    "about_h": "A perfect 5.0 from 42 clients.",
+    "about": "The Skin Lodge Spa is rated 5.0 on Google by 42 clients. Reviewers mention Hydrafacials, a calming space and feeling safe and comfortable. Find it at 102 20th St W in Saskatoon.",
+    "photos": [
+      "1570172619644-dfd03ed5d881",
+      "1552693673-1bf958298935",
+      "1540555700478-4be289fbecef",
+      "1761718210089-ba3bb5ccb54f"
+    ],
+    "book_url": "https://the-skin-lodge-spa-inc.square.site/",
+    "menu": [
+      {
+        "title": "Skin treatments",
+        "items": [
+          [
+            "Signature Hydrafacial",
+            "45 min",
+            "$205"
+          ],
+          [
+            "Deluxe Hydrafacial",
+            "1 hr",
+            "$235"
+          ],
+          [
+            "Microneedling, face",
+            "1 hr 30 min",
+            "$240"
+          ],
+          [
+            "Custom Om Organics facial",
+            "1 hr",
+            "$150"
+          ],
+          [
+            "Skin analysis and mini facial",
+            "45 min",
+            "$95"
+          ],
+          [
+            "Dermalogica PRO Power Peel 30",
+            "30 min",
+            "$75"
+          ]
+        ]
+      },
+      {
+        "title": "Tans, lashes and brows",
+        "items": [
+          [
+            "Custom NUDA spray tan",
+            null,
+            "$75"
+          ],
+          [
+            "Lash lift and tint",
+            "1 hr",
+            "$85"
+          ],
+          [
+            "Lash and brow tint",
+            "45 min",
+            "$75"
+          ],
+          [
+            "Lash or brow tint",
+            "30 min",
+            "$40"
+          ]
+        ]
+      }
+    ],
+    "menu_note": "Prices from your Square booking page, December 2026. We will confirm every one with you."
   }
 ]
